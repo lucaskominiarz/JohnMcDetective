@@ -80,7 +80,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 2
-  m_MaskInteraction: 0
+  m_MaskInteraction: 1
   m_Sprite: {fileID: 21300000, guid: fa0499c251ca690469730a4d0124f5d3, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -137,6 +137,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 5186655908643792445}
     m_Modifications:
+    - target: {fileID: 5262034350611453701, guid: 687317585ad482a45b1307eca41aa889, type: 3}
+      propertyPath: m_MaskInteraction
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6281810013679599238, guid: 687317585ad482a45b1307eca41aa889, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.96438
@@ -201,6 +205,10 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 47121130879058598, guid: a38ab0711ba90414eb216f402eb5278e, type: 3}
       propertyPath: m_SortingOrder
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 47121130879058598, guid: a38ab0711ba90414eb216f402eb5278e, type: 3}
+      propertyPath: m_MaskInteraction
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8755066102384187593, guid: a38ab0711ba90414eb216f402eb5278e, type: 3}
@@ -317,6 +325,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4536401191067235719, guid: 0a4ef8ceb4558b545b4ccae226d7ac36, type: 3}
+      propertyPath: m_MaskInteraction
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 9003820995181881576, guid: 0a4ef8ceb4558b545b4ccae226d7ac36, type: 3}
       propertyPath: m_Name
       value: SPR_Lampe_Layer2
@@ -339,6 +351,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 5186655908643792445}
     m_Modifications:
+    - target: {fileID: 241410760201974627, guid: b42ba382f47de2a41a94396ddc2c73c0, type: 3}
+      propertyPath: m_MaskInteraction
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1980612797363637246, guid: b42ba382f47de2a41a94396ddc2c73c0, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.78562
@@ -407,6 +423,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6881898024552053563, guid: 94a4ea1a7af855a4ca81fdac4cf05b85, type: 3}
       propertyPath: m_SortingOrder
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6881898024552053563, guid: 94a4ea1a7af855a4ca81fdac4cf05b85, type: 3}
+      propertyPath: m_MaskInteraction
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7064686574636515751, guid: 94a4ea1a7af855a4ca81fdac4cf05b85, type: 3}
