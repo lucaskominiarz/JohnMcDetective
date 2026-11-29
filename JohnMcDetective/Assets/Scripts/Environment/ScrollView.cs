@@ -18,6 +18,8 @@ public class ScrollView : MonoBehaviour // code pas super propre mais marche don
     [SerializeField] private float bookMultiplier = 1000f;
     [SerializeField] private Vector2 minMaxBookHeight;
     [SerializeField] private GameObject buttonClose;
+    [SerializeField] private GameObject[] npcFields;
+    [SerializeField] private GameObject otherFieldIndicator;
 
     private Camera _cam;
     private Vector3 _targetPosition;
@@ -276,5 +278,19 @@ public class ScrollView : MonoBehaviour // code pas super propre mais marche don
         if (bookUi == null) return;
         float targetY =  minMaxBookHeight.x;
         _targetUiPosition = new Vector3(bookUi.transform.position.x, targetY, bookUi.transform.position.z);
+    }
+
+    public void UnlockNPCField(int index)
+    {
+        index = Mathf.Clamp(index, 0, npcFields.Length - 1);
+        npcFields[index].SetActive(true);
+        foreach (GameObject elem in npcFields)
+        {
+            if (!elem.activeSelf)
+            {
+                return;
+            }
+        }
+        otherFieldIndicator.SetActive(false);
     }
 }
