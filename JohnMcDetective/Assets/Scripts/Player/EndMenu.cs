@@ -8,7 +8,6 @@ public class EndMenu : MonoBehaviour
     [SerializeField] private GameObject winVisual;
     [SerializeField] private GameObject looseVisual;
     [SerializeField] private GameObject commonVisual;
-
     private void OnEnable()
     {
         NPC.OnArrestAction += End;
