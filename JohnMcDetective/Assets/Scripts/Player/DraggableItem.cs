@@ -14,8 +14,9 @@ public class DraggableItem : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
     [Header("Composants UI")]
     [SerializeField] private Image itemIcon;
 
-    [Header("Paramètres")] [SerializeField]
-    private bool uiOnUse = false;
+    [Header("Paramètres")] 
+    [SerializeField] private bool isLockedOnStart = true;
+    [SerializeField] private bool uiOnUse = false;
 
     [ShowIf("HaveUi")] [SerializeField] private GameObject uiObject;
 
@@ -93,11 +94,22 @@ public class DraggableItem : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
         if (itemData == null)
             return;
         if (itemData.ObjectType == ObjectType.Mandat)
-            LockCode.OnOpened += () =>
+        {
+            if (!isLockedOnStart)
             {
                 _canDrag = true; 
                 itemIcon.sprite = itemData.ObjectSprite;
-            };
+            }
+            else
+            {
+                LockCode.OnOpened += () =>
+                {
+                    _canDrag = true; 
+                    itemIcon.sprite = itemData.ObjectSprite;
+                };
+            }
+        }
+            
         if (itemIcon != null)
         {
             if (!_canDrag)
