@@ -295,10 +295,6 @@ PrefabInstance:
       propertyPath: speechBubble
       value: 
       objectReference: {fileID: 2079574905055416071}
-    - target: {fileID: -7860200595285480305, guid: 7325b1817d2264643a71df47fe094090, type: 3}
-      propertyPath: OnFirstDialogue.m_PersistentCalls.m_Calls.Array.data[2].m_Target
-      value: 
-      objectReference: {fileID: 0}
     - target: {fileID: 3178265886139087989, guid: 7325b1817d2264643a71df47fe094090, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1.75
@@ -343,8 +339,7 @@ PrefabInstance:
       propertyPath: m_Name
       value: Prefab_Chara6
       objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 3788532975679891849, guid: 7325b1817d2264643a71df47fe094090, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -428,6 +423,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 5186655908643792445}
     m_Modifications:
+    - target: {fileID: 3481284399773594196, guid: 8e277fd2d23552346a03f8f77d085b29, type: 3}
+      propertyPath: m_PresetInfoIsWorld
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3749876719221723215, guid: 8e277fd2d23552346a03f8f77d085b29, type: 3}
       propertyPath: m_Name
       value: RoomCanvas
