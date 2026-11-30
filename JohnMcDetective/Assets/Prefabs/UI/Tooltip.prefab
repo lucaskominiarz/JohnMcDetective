@@ -259,7 +259,6 @@ GameObject:
   m_Component:
   - component: {fileID: 3730110460548748608}
   - component: {fileID: 6234789715284817999}
-  - component: {fileID: 8699811685906633821}
   m_Layer: 0
   m_Name: Tooltip
   m_TagString: Untagged
@@ -304,18 +303,6 @@ MonoBehaviour:
   textObject: {fileID: 7286297889479442575}
   bubble: {fileID: 1104079169957497152}
   minPressTime: 0.2
---- !u!225 &8699811685906633821
-CanvasGroup:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6403102148783080780}
-  m_Enabled: 1
-  m_Alpha: 1
-  m_Interactable: 1
-  m_BlocksRaycasts: 1
-  m_IgnoreParentGroups: 0
 --- !u!1 &7423397829989137739
 GameObject:
   m_ObjectHideFlags: 0
@@ -329,6 +316,7 @@ GameObject:
   - component: {fileID: 790306374987276098}
   - component: {fileID: 2825727629297537608}
   - component: {fileID: 3516692936434010513}
+  - component: {fileID: 5045263383872754244}
   m_Layer: 5
   m_Name: Button
   m_TagString: Untagged
@@ -498,3 +486,15 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
+--- !u!114 &5045263383872754244
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7423397829989137739}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b4534e4fbfc1a3d45a77b70e5d9f8e50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PassThroughDrag
