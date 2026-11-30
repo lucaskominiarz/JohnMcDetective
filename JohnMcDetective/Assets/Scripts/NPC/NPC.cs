@@ -8,7 +8,9 @@ using UnityEngine.EventSystems;
   using UnityEngine.SceneManagement;
 
   public class NPC : MonoBehaviour, IPointerClickHandler
-{
+  {
+      public static event Action<bool> OnArrestAction;
+    
     [SerializeField] private NPCScriptable npcData;
     
     [SerializeField] private Transform speechBubble;
@@ -115,28 +117,10 @@ using UnityEngine.EventSystems;
     {
         if (npcData.IsMurderer)
         {
-            Debug.Log("Tueur trouvé");
-            if (!_textZones[1])
-                return;
-            _textZones[1].text = "Tu m'as démasqué";
-
-            //Ajout GD pour changer de scène après avoir gagné
-            if(nextSceneTransition) OnArrested.Invoke();
-            else StartCoroutine(RestartLevelCoroutine());
-
+            OnArrestAction?.Invoke(true);
             return;
         }
-        if (!_textZones[1])
-            return;
-        _textZones[1].text = "Tu t'es trompé";
-        StartCoroutine(RestartLevelCoroutine());
-        Debug.Log("Pas le tueur");
-    }
-
-    private IEnumerator RestartLevelCoroutine() // juste pour le proto a dégager apres
-    {
-        yield return new WaitForSeconds(3f);
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        OnArrestAction?.Invoke(false);
     }
 
     
