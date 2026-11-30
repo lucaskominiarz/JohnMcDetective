@@ -44,9 +44,12 @@ using UnityEngine.EventSystems;
             }
             
         }
+
+        _baseSpeechBubbleScale = speechBubble.localScale;
         speechBubble.localScale = Vector3.zero;
         _collider = GetComponent<BoxCollider2D>();
         _baseColliderScale = _collider.size;
+        
     }
 
     public NPCType GetNpcType()
@@ -64,8 +67,6 @@ using UnityEngine.EventSystems;
     {
         if (_isSelected)
         {
-
-
             speechBubble.DOScale(Vector3.zero, tweenDuration);
             _collider.size = _baseColliderScale;
         }

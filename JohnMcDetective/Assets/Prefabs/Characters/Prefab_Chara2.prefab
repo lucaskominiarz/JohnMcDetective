@@ -178,6 +178,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -8653719598885068355, guid: 6b8538dc1ad752c4cb3b7cdc85428e09, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2115059536865260285}
+    - targetCorrespondingSourceObject: {fileID: -8653719598885068355, guid: 6b8538dc1ad752c4cb3b7cdc85428e09, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1145914170589427641}
   m_SourcePrefab: {fileID: 4843985084834002234, guid: 6b8538dc1ad752c4cb3b7cdc85428e09, type: 3}
 --- !u!1 &5591833111955187832 stripped
 GameObject:
@@ -218,6 +221,18 @@ MonoBehaviour:
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
         m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1145914170589427641}
+        m_TargetAssemblyTypeName: UnlockNPC, Assembly-CSharp
+        m_MethodName: AddNPC
+        m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -298,6 +313,18 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1145914170589427641
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5591833111955187832}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e24d697f6713d04799fa8b543cb9dc9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UnlockNPC
 --- !u!4 &6724497952335753243 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -7552582706839291426, guid: 6b8538dc1ad752c4cb3b7cdc85428e09, type: 3}

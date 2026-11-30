@@ -20,6 +20,7 @@ public class ScrollView : MonoBehaviour // code pas super propre mais marche don
     [SerializeField] private GameObject buttonClose;
     [SerializeField] private GameObject[] npcFields;
     [SerializeField] private GameObject otherFieldIndicator;
+    [SerializeField] private float fieldHeight = 200f;
 
     private Camera _cam;
     private Vector3 _targetPosition;
@@ -63,6 +64,7 @@ public class ScrollView : MonoBehaviour // code pas super propre mais marche don
         }
         _midpoint = (minMaxBookHeight.x + minMaxBookHeight.y) * 0.5f;
         _lastWorldChangedPosition = new Vector3(mapData.spiritStartPosition.x * pageSize.x, mapData.spiritStartPosition.y * pageSize.y, transform.position.z);
+        minMaxBookHeight.y -= fieldHeight * npcFields.Length;
     }
 
     private void Update()
@@ -283,14 +285,16 @@ public class ScrollView : MonoBehaviour // code pas super propre mais marche don
     public void UnlockNPCField(int index)
     {
         index = Mathf.Clamp(index, 0, npcFields.Length - 1);
-        npcFields[index].SetActive(true);
-        foreach (GameObject elem in npcFields)
+        if (!npcFields[index].activeSelf)
         {
-            if (!elem.activeSelf)
-            {
-                return;
-            }
+            npcFields[index].SetActive(true);
+            minMaxBookHeight.y += fieldHeight;
         }
+        
+        foreach (GameObject elem in npcFields)
+            if (!elem.activeSelf)
+                return;
+        
         otherFieldIndicator.SetActive(false);
     }
 }
