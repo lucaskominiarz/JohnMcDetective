@@ -4435,6 +4435,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 2730676051368016713}
+        m_TargetAssemblyTypeName: EndMenu, Assembly-CSharp
+        m_MethodName: ReturnToMenu
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &3366604542671737150
 GameObject:
   m_ObjectHideFlags: 0
@@ -7970,6 +7982,18 @@ MonoBehaviour:
           m_StringArgument: ExitMenu
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 2814082886425198503}
+        m_TargetAssemblyTypeName: ScrollView, Assembly-CSharp
+        m_MethodName: ChangeCanDragState
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 1
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &7292195576421116479
 GameObject:
   m_ObjectHideFlags: 0
@@ -8868,6 +8892,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+      - m_Target: {fileID: 2814082886425198503}
+        m_TargetAssemblyTypeName: ScrollView, Assembly-CSharp
+        m_MethodName: ChangeCanDragState
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
 --- !u!1 &8196365074244809518
 GameObject:
   m_ObjectHideFlags: 0
@@ -8949,6 +8985,7 @@ MonoBehaviour:
   - {fileID: 6604163662950933584}
   npcTypes: 000000000100000002000000
   correctCounts: 020000000000000002000000
+  scrollView: {fileID: 2814082886425198503}
 --- !u!225 &4576317562558146104
 CanvasGroup:
   m_ObjectHideFlags: 0
