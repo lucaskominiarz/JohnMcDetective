@@ -152,6 +152,17 @@ Transform:
   - {fileID: 2089436197}
   m_Father: {fileID: 2080510460}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &75492574 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6604163662950933584, guid: 6f61a0ff66ba11b469a9088c80ecaa0d, type: 3}
+  m_PrefabInstance: {fileID: 2041643283}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1001 &176723318
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1407,8 +1418,12 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8267668200486063458, guid: 6f61a0ff66ba11b469a9088c80ecaa0d, type: 3}
       propertyPath: texts.Array.size
-      value: 3
+      value: 4
       objectReference: {fileID: 0}
+    - target: {fileID: 8267668200486063458, guid: 6f61a0ff66ba11b469a9088c80ecaa0d, type: 3}
+      propertyPath: 'texts.Array.data[3]'
+      value: 
+      objectReference: {fileID: 75492574}
     - target: {fileID: 8267668200486063458, guid: 6f61a0ff66ba11b469a9088c80ecaa0d, type: 3}
       propertyPath: 'correctCounts.Array.data[0]'
       value: 3
