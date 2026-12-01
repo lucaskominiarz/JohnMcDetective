@@ -13,6 +13,7 @@ public class LockCode : MonoBehaviour
     [SerializeField] private TMP_Text[] texts;
     [SerializeField] private List<NPCType> npcTypes;
     [SerializeField] private List<int> correctCounts;
+    [SerializeField] private ScrollView scrollView;
     
     private int[] _selectedIndices;
     private Dictionary<NPCType, int> _targetCombination = new Dictionary<NPCType, int>();
@@ -94,7 +95,8 @@ public class LockCode : MonoBehaviour
 
     private void ChangeWorld()
     {
-        Camera.main.GetComponent<ScrollView>().ChangeWorld();
+        scrollView.ChangeCanDragState(1);
+        scrollView.ChangeWorld();
     }
 
     private bool TryOpen()
@@ -127,11 +129,13 @@ public class LockCode : MonoBehaviour
             gameObject.SetActive(true);
             anim.SetTrigger("OpenMenu");
             _isAnimOpened = true;
+            scrollView.ChangeCanDragState(0);
         }
         else
         {
             anim.SetTrigger("ExitMenu");
             _isAnimOpened = false;
+            scrollView.ChangeCanDragState(1);
         }
         
     }
