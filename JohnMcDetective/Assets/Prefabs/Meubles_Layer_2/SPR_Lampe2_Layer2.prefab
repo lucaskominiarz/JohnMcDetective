@@ -119,8 +119,8 @@ Transform:
   m_GameObject: {fileID: 8642989144614084219}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.057, y: 0.201, z: 0}
-  m_LocalScale: {x: 0.5590571, y: 0.5590571, z: 0.5590571}
+  m_LocalPosition: {x: 0.05, y: 0.201, z: 0}
+  m_LocalScale: {x: 0.49965504, y: 0.49965504, z: 0.49965504}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7413554780707708244}
@@ -315,7 +315,7 @@ ParticleSystem:
       serializedVersion: 2
       minMaxState: 0
       minColor: {r: 1, g: 1, b: 1, a: 1}
-      maxColor: {r: 1, g: 0.8987211, b: 0.6745283, a: 0.4392157}
+      maxColor: {r: 1, g: 0.85682195, b: 0.5424528, a: 0.59607846}
       maxGradient:
         serializedVersion: 2
         key0: {r: 1, g: 1, b: 1, a: 1}
@@ -1079,21 +1079,21 @@ ParticleSystem:
         m_Curve:
         - serializedVersion: 3
           time: 0
-          value: 0.3108139
-          inSlope: 1.3384684
-          outSlope: 1.3384684
+          value: 0.20367432
+          inSlope: 1.0032297
+          outSlope: 1.0032297
           tangentMode: 0
           weightedMode: 0
           inWeight: 0
-          outWeight: 0.24230766
+          outWeight: 0.15340988
         - serializedVersion: 3
-          time: 1
-          value: 0.29729462
-          inSlope: -0.958246
-          outSlope: -0.958246
+          time: 0.99716187
+          value: 0.15443802
+          inSlope: -1.0967939
+          outSlope: -1.0967939
           tangentMode: 0
           weightedMode: 0
-          inWeight: 0.16923088
+          inWeight: 0.13635916
           outWeight: 0
         m_PreInfinity: 2
         m_PostInfinity: 2
@@ -1401,9 +1401,9 @@ ParticleSystem:
       maxGradient:
         serializedVersion: 2
         key0: {r: 1, g: 1, b: 1, a: 0}
-        key1: {r: 0.7877358, g: 1, b: 0.98636836, a: 0.80784315}
-        key2: {r: 0.6556604, g: 1, b: 0.9768727, a: 0.8117647}
-        key3: {r: 0.6650944, g: 1, b: 0.9783932, a: 0}
+        key1: {r: 1, g: 0.98726106, b: 0.7882353, a: 0.80784315}
+        key2: {r: 1, g: 0.96903664, b: 0.654902, a: 0.8117647}
+        key3: {r: 0.99458295, g: 1, b: 0.6666667, a: 0}
         key4: {r: 1, g: 1, b: 1, a: 0}
         key5: {r: 0, g: 0, b: 0, a: 0}
         key6: {r: 0, g: 0, b: 0, a: 0}
