@@ -1,0 +1,156 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e022610ea8f58574f8e415605717541b, type: 3}
+  m_Name: Niveau_Facile_2_Candidate
+  m_EditorClassIdentifier: Assembly-CSharp::MapData
+  gridWidth: 6
+  gridHeight: 3
+  startPosition: {x: 3, y: 2}
+  spiritStartPosition: {x: 2, y: 0}
+  globalLayers:
+  - layer: 0
+    yPosition: 0
+  - layer: 1
+    yPosition: -1.5
+  roomSpriteMaskPrefab: {fileID: 960729197143295388, guid: f7c71305fdea7cf488b9630986256a6f, type: 3}
+  rooms:
+  - type: 0
+    roomName: 
+    backGround: {fileID: 0}
+    canvas: {fileID: 0}
+    roomObjects: []
+    isLocked: 0
+    inSpiritWorld: 0
+  - type: 0
+    roomName: 
+    backGround: {fileID: 0}
+    canvas: {fileID: 0}
+    roomObjects: []
+    isLocked: 0
+    inSpiritWorld: 0
+  - type: 1
+    roomName: 
+    backGround: {fileID: 5740862254468283520, guid: 0275ad9c0c2fedd4b8c9cd90279fe0ba, type: 3}
+    canvas: {fileID: 3749876719221723215, guid: 8e277fd2d23552346a03f8f77d085b29, type: 3}
+    roomObjects:
+    - prefab: {fileID: 1513895650028354144, guid: 4e465433193f1234c80e813bc8fe41e3, type: 3}
+      layer: 1
+      positionX: 0
+      offsetY: 0
+      npcData: {fileID: 11400000, guid: 6ed216cfbc81e384ab682ae7998f16b3, type: 2}
+    isLocked: 0
+    inSpiritWorld: 1
+  - type: 0
+    roomName: 
+    backGround: {fileID: 0}
+    canvas: {fileID: 0}
+    roomObjects: []
+    isLocked: 0
+    inSpiritWorld: 0
+  - type: 0
+    roomName: 
+    backGround: {fileID: 0}
+    canvas: {fileID: 0}
+    roomObjects: []
+    isLocked: 0
+    inSpiritWorld: 0
+  - type: 0
+    roomName: 
+    backGround: {fileID: 0}
+    canvas: {fileID: 0}
+    roomObjects: []
+    isLocked: 0
+    inSpiritWorld: 0
+  - type: 0
+    roomName: 
+    backGround: {fileID: 0}
+    canvas: {fileID: 0}
+    roomObjects: []
+    isLocked: 0
+    inSpiritWorld: 0
+  - type: 0
+    roomName: 
+    backGround: {fileID: 0}
+    canvas: {fileID: 0}
+    roomObjects: []
+    isLocked: 0
+    inSpiritWorld: 0
+  - type: 0
+    roomName: 
+    backGround: {fileID: 0}
+    canvas: {fileID: 0}
+    roomObjects: []
+    isLocked: 0
+    inSpiritWorld: 0
+  - type: 0
+    roomName: 
+    backGround: {fileID: 0}
+    canvas: {fileID: 0}
+    roomObjects: []
+    isLocked: 0
+    inSpiritWorld: 0
+  - type: 0
+    roomName: 
+    backGround: {fileID: 0}
+    canvas: {fileID: 0}
+    roomObjects: []
+    isLocked: 0
+    inSpiritWorld: 0
+  - type: 0
+    roomName: 
+    backGround: {fileID: 0}
+    canvas: {fileID: 0}
+    roomObjects: []
+    isLocked: 0
+    inSpiritWorld: 0
+  - type: 2
+    roomName: Chambre
+    backGround: {fileID: 0}
+    canvas: {fileID: 0}
+    roomObjects: []
+    isLocked: 0
+    inSpiritWorld: 0
+  - type: 2
+    roomName: Salle de bain
+    backGround: {fileID: 0}
+    canvas: {fileID: 0}
+    roomObjects: []
+    isLocked: 0
+    inSpiritWorld: 0
+  - type: 2
+    roomName: Salon
+    backGround: {fileID: 0}
+    canvas: {fileID: 0}
+    roomObjects: []
+    isLocked: 0
+    inSpiritWorld: 0
+  - type: 1
+    roomName: 
+    backGround: {fileID: 0}
+    canvas: {fileID: 0}
+    roomObjects: []
+    isLocked: 0
+    inSpiritWorld: 0
+  - type: 0
+    roomName: 
+    backGround: {fileID: 0}
+    canvas: {fileID: 0}
+    roomObjects: []
+    isLocked: 0
+    inSpiritWorld: 0
+  - type: 0
+    roomName: 
+    backGround: {fileID: 0}
+    canvas: {fileID: 0}
+    roomObjects: []
+    isLocked: 0
+    inSpiritWorld: 0
