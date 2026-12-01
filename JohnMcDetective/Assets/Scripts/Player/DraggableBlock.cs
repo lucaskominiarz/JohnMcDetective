@@ -6,6 +6,8 @@ public class DraggableBlock : MonoBehaviour, IBeginDragHandler, IDragHandler, IE
 {
     public bool isInfiniteSpawner = false;
     public bool destroyWhenDroppedInVoid = false;
+    public string lineTag = "Untagged";
+    public int maxBlocPerLines = 1;
 
     private RectTransform _rectTransform;
     private Canvas _canvas;
@@ -111,7 +113,9 @@ public class DraggableBlock : MonoBehaviour, IBeginDragHandler, IDragHandler, IE
         if (_cameraScrollView != null)
             _cameraScrollView.ChangeCanDragState(1);
 
-        if (transform.parent == _canvas.transform)
+        if (transform.parent == _canvas.transform 
+            || !transform.parent.CompareTag(lineTag) 
+            || transform.parent.childCount > maxBlocPerLines)
         {
             if (destroyWhenDroppedInVoid)
             {
