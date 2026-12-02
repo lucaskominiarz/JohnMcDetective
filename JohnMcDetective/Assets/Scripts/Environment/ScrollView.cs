@@ -21,6 +21,7 @@ public class ScrollView : MonoBehaviour // code pas super propre mais marche don
     [SerializeField] private GameObject[] npcFields;
     [SerializeField] private GameObject otherFieldIndicator;
     [SerializeField] private float fieldHeight = 200f;
+    [SerializeField] private GameObject tutoPanel;
 
     private Camera _cam;
     private Vector3 _targetPosition;
@@ -39,6 +40,7 @@ public class ScrollView : MonoBehaviour // code pas super propre mais marche don
     private int _startGridY;
     private float _minDragX;
     private float _maxDragX;
+    private bool _isTutoOpen = false;
 
     private enum DragDirection { None, Horizontal, Vertical }
     private DragDirection _currentDragDirection = DragDirection.None;
@@ -72,7 +74,14 @@ public class ScrollView : MonoBehaviour // code pas super propre mais marche don
         HandleTouchInput();
         _isCurrentlyOpen = bookUi.transform.position.y > _midpoint;
         if (_isCurrentlyOpen && !buttonClose.activeSelf)
+        {
             buttonClose.SetActive(true);
+                if (_isTutoOpen == false)
+                {
+                    tutoPanel.SetActive(true);
+                    _isTutoOpen = true;
+                }
+        }
         else if(!_isCurrentlyOpen && buttonClose.activeSelf)
             buttonClose.SetActive(false);
         

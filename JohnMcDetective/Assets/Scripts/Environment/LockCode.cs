@@ -14,6 +14,7 @@ public class LockCode : MonoBehaviour
     [SerializeField] private List<NPCType> npcTypes;
     [SerializeField] private List<int> correctCounts;
     [SerializeField] private ScrollView scrollView;
+    [SerializeField] private GameObject tutoPanel;
     
     private int[] _selectedIndices;
     private Dictionary<NPCType, int> _targetCombination = new Dictionary<NPCType, int>();
@@ -91,6 +92,10 @@ public class LockCode : MonoBehaviour
     {
         _isOpen = true;
         OnOpened?.Invoke();
+        if (tutoPanel != null)
+        {
+            tutoPanel.SetActive(true);
+        }
     }
 
     private void ChangeWorld()
