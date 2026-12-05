@@ -30,7 +30,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3571427659934149208}
-  - {fileID: 8882484692639199629}
   - {fileID: 4170877852337303409}
   - {fileID: 2823480735844121823}
   - {fileID: 4166786786928722854}
@@ -39,6 +38,7 @@ Transform:
   - {fileID: 8587434864199684736}
   - {fileID: 2032716108994767460}
   - {fileID: 566598206606210499}
+  - {fileID: 8882484692639199629}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &567315544834149824
@@ -555,6 +555,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2995330421408103210}
     m_Modifications:
+    - target: {fileID: 1039730778793608549, guid: 8e277fd2d23552346a03f8f77d085b29, type: 3}
+      propertyPath: m_text
+      value: Chambre
+      objectReference: {fileID: 0}
     - target: {fileID: 3749876719221723215, guid: 8e277fd2d23552346a03f8f77d085b29, type: 3}
       propertyPath: m_Name
       value: RoomCanvas
@@ -798,7 +802,7 @@ PrefabInstance:
       objectReference: {fileID: 1617293898252661446}
     - target: {fileID: 1079833708219011760, guid: 5f38bd56afff2ac4ab7fc5d4e509062c, type: 3}
       propertyPath: OnFirstDialogue.m_PersistentCalls.m_Calls.Array.data[2].m_Arguments.m_IntArgument
-      value: 4
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 1377028452289165724, guid: 5f38bd56afff2ac4ab7fc5d4e509062c, type: 3}
       propertyPath: m_MaskInteraction
@@ -847,6 +851,10 @@ PrefabInstance:
     - target: {fileID: 8158067070322477775, guid: 5f38bd56afff2ac4ab7fc5d4e509062c, type: 3}
       propertyPath: m_MaskInteraction
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8915135300083787066, guid: 5f38bd56afff2ac4ab7fc5d4e509062c, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9151750121025135892, guid: 5f38bd56afff2ac4ab7fc5d4e509062c, type: 3}
       propertyPath: m_MaskInteraction

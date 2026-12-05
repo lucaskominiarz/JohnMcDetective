@@ -38,9 +38,9 @@ Transform:
   - {fileID: 4480274261736363808}
   - {fileID: 7257715211125500620}
   - {fileID: 6900498692808198112}
-  - {fileID: 8581063360586404630}
   - {fileID: 469001757828309220}
   - {fileID: 3209359260225854340}
+  - {fileID: 8581063360586404630}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &699339634894415693
@@ -1005,6 +1005,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 285850598674055945}
     m_Modifications:
+    - target: {fileID: 1039730778793608549, guid: 8e277fd2d23552346a03f8f77d085b29, type: 3}
+      propertyPath: m_text
+      value: Salon
+      objectReference: {fileID: 0}
     - target: {fileID: 3481284399773594196, guid: 8e277fd2d23552346a03f8f77d085b29, type: 3}
       propertyPath: m_PresetInfoIsWorld
       value: 1

@@ -126,8 +126,6 @@ Transform:
   - {fileID: 8009403272712616161}
   - {fileID: 5499550590865038872}
   - {fileID: 922386911910899145}
-  - {fileID: 9068040268961289959}
-  - {fileID: 6216034184366434823}
   - {fileID: 6537750622249986367}
   - {fileID: 1071608443619160321}
   - {fileID: 6258671102547136376}
@@ -135,6 +133,8 @@ Transform:
   - {fileID: 4228971233846297292}
   - {fileID: 1519306603504438284}
   - {fileID: 2284370020622342123}
+  - {fileID: 9068040268961289959}
+  - {fileID: 6216034184366434823}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &116249491935268100
@@ -633,6 +633,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6941370456899863903}
     m_Modifications:
+    - target: {fileID: 1039730778793608549, guid: 8e277fd2d23552346a03f8f77d085b29, type: 3}
+      propertyPath: m_text
+      value: "Salle du th\xE9"
+      objectReference: {fileID: 0}
     - target: {fileID: 3749876719221723215, guid: 8e277fd2d23552346a03f8f77d085b29, type: 3}
       propertyPath: m_Name
       value: RoomCanvas
@@ -1274,13 +1278,17 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6941370456899863903}
     m_Modifications:
+    - target: {fileID: 42819347173042889, guid: efafbda7b43870f479439c5c7ea12b9f, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 50919706002487342, guid: efafbda7b43870f479439c5c7ea12b9f, type: 3}
       propertyPath: m_Size.x
       value: 4.046245
       objectReference: {fileID: 0}
     - target: {fileID: 50919706002487342, guid: efafbda7b43870f479439c5c7ea12b9f, type: 3}
       propertyPath: m_Size.y
-      value: 7.3666735
+      value: 6.8938394
       objectReference: {fileID: 0}
     - target: {fileID: 50919706002487342, guid: efafbda7b43870f479439c5c7ea12b9f, type: 3}
       propertyPath: m_Offset.x
@@ -1288,7 +1296,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 50919706002487342, guid: efafbda7b43870f479439c5c7ea12b9f, type: 3}
       propertyPath: m_Offset.y
-      value: 5.047384
+      value: 5.283801
       objectReference: {fileID: 0}
     - target: {fileID: 624380204913630552, guid: efafbda7b43870f479439c5c7ea12b9f, type: 3}
       propertyPath: m_MaskInteraction
@@ -1345,11 +1353,11 @@ PrefabInstance:
     - target: {fileID: 2926349292911320249, guid: efafbda7b43870f479439c5c7ea12b9f, type: 3}
       propertyPath: OnFirstDialogue.m_PersistentCalls.m_Calls.Array.data[1].m_Target
       value: 
-      objectReference: {fileID: 2547151914400842286}
+      objectReference: {fileID: 8773125927220228588}
     - target: {fileID: 2926349292911320249, guid: efafbda7b43870f479439c5c7ea12b9f, type: 3}
       propertyPath: OnFirstDialogue.m_PersistentCalls.m_Calls.Array.data[2].m_Target
       value: 
-      objectReference: {fileID: -8653719598885068355, guid: c9526672fde263f4faf5f1ab0fea1007, type: 3}
+      objectReference: {fileID: 1369971276449812906}
     - target: {fileID: 2926349292911320249, guid: efafbda7b43870f479439c5c7ea12b9f, type: 3}
       propertyPath: OnFirstDialogue.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
@@ -1490,6 +1498,11 @@ PrefabInstance:
       addedObject: {fileID: 4850877948362217868}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: efafbda7b43870f479439c5c7ea12b9f, type: 3}
+--- !u!1 &1369971276449812906 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7663831247692483215, guid: efafbda7b43870f479439c5c7ea12b9f, type: 3}
+  m_PrefabInstance: {fileID: 8743871117568531237}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &6216034184366434823 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3394502853612597538, guid: efafbda7b43870f479439c5c7ea12b9f, type: 3}
@@ -1506,3 +1519,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5e24d697f6713d04799fa8b543cb9dc9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnlockNPC
+--- !u!1 &8773125927220228588 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 42819347173042889, guid: efafbda7b43870f479439c5c7ea12b9f, type: 3}
+  m_PrefabInstance: {fileID: 8743871117568531237}
+  m_PrefabAsset: {fileID: 0}
