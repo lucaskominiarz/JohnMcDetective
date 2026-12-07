@@ -76,11 +76,15 @@ public class ScrollView : MonoBehaviour // code pas super propre mais marche don
         if (_isCurrentlyOpen && !buttonClose.activeSelf)
         {
             buttonClose.SetActive(true);
+            if (tutoPanel != null)
+            {
                 if (_isTutoOpen == false)
                 {
                     tutoPanel.SetActive(true);
                     _isTutoOpen = true;
                 }
+            }
+                
         }
         else if(!_isCurrentlyOpen && buttonClose.activeSelf)
             buttonClose.SetActive(false);

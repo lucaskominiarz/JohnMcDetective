@@ -5827,8 +5827,11 @@ MonoBehaviour:
   - {fileID: 7126944237116829028}
   - {fileID: 7953236512864037640}
   - {fileID: 3854597879106498173}
+  - {fileID: 2961821201742430418}
+  - {fileID: 1060125668407521378}
   otherFieldIndicator: {fileID: 8253595131989310330}
   fieldHeight: 120
+  tutoPanel: {fileID: 0}
   tutoPassed: 0
   OnCameraMove:
     m_PersistentCalls:
@@ -8986,6 +8989,7 @@ MonoBehaviour:
   npcTypes: 000000000100000002000000
   correctCounts: 020000000000000002000000
   scrollView: {fileID: 2814082886425198503}
+  tutoPanel: {fileID: 0}
 --- !u!225 &4576317562558146104
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -10994,6 +10998,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f10807527280c3e4fa4156fa03d6d282, type: 3}
+--- !u!1 &2961821201742430418 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4297631870655077580, guid: f10807527280c3e4fa4156fa03d6d282, type: 3}
+  m_PrefabInstance: {fileID: 1350730082114542622}
+  m_PrefabAsset: {fileID: 0}
 --- !u!224 &8084309790682459246 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 7102173547434881136, guid: f10807527280c3e4fa4156fa03d6d282, type: 3}
@@ -11226,6 +11235,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f10807527280c3e4fa4156fa03d6d282, type: 3}
+--- !u!1 &1060125668407521378 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4297631870655077580, guid: f10807527280c3e4fa4156fa03d6d282, type: 3}
+  m_PrefabInstance: {fileID: 3824140779471711406}
+  m_PrefabAsset: {fileID: 0}
 --- !u!224 &6313464973636345054 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 7102173547434881136, guid: f10807527280c3e4fa4156fa03d6d282, type: 3}
