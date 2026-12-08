@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
@@ -60,13 +61,18 @@ public class ScrollView : MonoBehaviour // code pas super propre mais marche don
             mapData.startPosition.y * pageSize.y, 
             transform.position.z);
         _targetPosition = transform.position;
+        
+        _midpoint = (minMaxBookHeight.x + minMaxBookHeight.y) * 0.5f;
+        _lastWorldChangedPosition = new Vector3(mapData.spiritStartPosition.x * pageSize.x, mapData.spiritStartPosition.y * pageSize.y, transform.position.z);
+        minMaxBookHeight.y -= fieldHeight * npcFields.Length;
+    }
+
+    private void Start()
+    {
         if (bookUi != null)
         {
             _targetUiPosition = bookUi.transform.position;
         }
-        _midpoint = (minMaxBookHeight.x + minMaxBookHeight.y) * 0.5f;
-        _lastWorldChangedPosition = new Vector3(mapData.spiritStartPosition.x * pageSize.x, mapData.spiritStartPosition.y * pageSize.y, transform.position.z);
-        minMaxBookHeight.y -= fieldHeight * npcFields.Length;
     }
 
     private void Update()

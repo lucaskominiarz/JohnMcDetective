@@ -1,9 +1,19 @@
+using NaughtyAttributes;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class DraggableBlock : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
+public class DraggableBlock : MonoBehaviour, IPointerEnterHandler, IPointerDownHandler, IBeginDragHandler,IDragHandler, IEndDragHandler
 {
+    public bool useStatement = false;
+
+    [ShowIf("useStatement")] [SerializeField] private Statement statement; 
+    [ShowIf("useStatement")] [TextArea] [SerializeField] private string statementText;
+    [ShowIf("useStatement")] [SerializeField] private Sprite statementSprite;
+    [ShowIf("useStatement")] [SerializeField] private bool updateOnHover = true;
+    [ShowIf("useStatement")] [SerializeField] private bool updateOnPress = true;
+
+    [Header("Drag & Drop Settings")]
     public bool isInfiniteSpawner = false;
     public bool destroyWhenDroppedInVoid = false;
     public string lineTag = "Untagged";
@@ -17,7 +27,7 @@ public class DraggableBlock : MonoBehaviour, IBeginDragHandler, IDragHandler, IE
     private Vector2 _initialAnchoredPosition;
     private int _initialSiblingIndex;
     private ScrollView _cameraScrollView;
-    
+
     private DraggableBlock _spawnerOwner;
     private GameObject _activeSpawnedInstance;
     private bool _isDraggedCopy = false;
@@ -30,7 +40,8 @@ public class DraggableBlock : MonoBehaviour, IBeginDragHandler, IDragHandler, IE
         _canvasGroup = GetComponent<CanvasGroup>();
         if (_cameraScrollView == null && Camera.main != null)
             _cameraScrollView = Camera.main.GetComponent<ScrollView>();
-        if (_canvasGroup == null) _canvasGroup = gameObject.AddComponent<CanvasGroup>();
+        if (_canvasGroup == null)
+            _canvasGroup = gameObject.AddComponent<CanvasGroup>();
     }
 
     private void Start()
@@ -46,6 +57,24 @@ public class DraggableBlock : MonoBehaviour, IBeginDragHandler, IDragHandler, IE
         }
     }
 
+    public void OnPointerEnter(PointerEventData eventData)
+    {
+        if (useStatement && updateOnHover)
+            TryUpdateStatement();
+    }
+
+    public void OnPointerDown(PointerEventData eventData)
+    {
+        if (useStatement && updateOnPress)
+            TryUpdateStatement();
+    }
+
+    private void TryUpdateStatement()
+    {
+        if (!useStatement || statement == null) return;
+        statement.ChangeStatement(statementText, statementSprite);
+    }
+
     public void SaveOriginalPosition()
     {
         _initialParent = transform.parent;
@@ -55,12 +84,15 @@ public class DraggableBlock : MonoBehaviour, IBeginDragHandler, IDragHandler, IE
 
     public void OnBeginDrag(PointerEventData eventData)
     {
+        TryUpdateStatement();
+
         if (isInfiniteSpawner)
         {
             GameObject clone = Instantiate(gameObject, transform.parent);
             clone.transform.SetSiblingIndex(transform.GetSiblingIndex());
 
             DraggableBlock cloneScript = clone.GetComponent<DraggableBlock>();
+            CopyStatementSettingsTo(cloneScript);
             cloneScript.isInfiniteSpawner = true;
             cloneScript.destroyWhenDroppedInVoid = false;
             cloneScript._spawnedFromInfinite = false;
@@ -78,6 +110,7 @@ public class DraggableBlock : MonoBehaviour, IBeginDragHandler, IDragHandler, IE
             clone.transform.SetSiblingIndex(transform.GetSiblingIndex());
 
             DraggableBlock cloneScript = clone.GetComponent<DraggableBlock>();
+            CopyStatementSettingsTo(cloneScript);
             cloneScript.isInfiniteSpawner = false;
             cloneScript.destroyWhenDroppedInVoid = destroyWhenDroppedInVoid;
             cloneScript._spawnedFromInfinite = false;
@@ -100,6 +133,17 @@ public class DraggableBlock : MonoBehaviour, IBeginDragHandler, IDragHandler, IE
         UpdateMousePosition(eventData);
     }
 
+    private void CopyStatementSettingsTo(DraggableBlock target)
+    {
+        if (target == null) return;
+        target.useStatement = useStatement;
+        target.statement = statement;
+        target.statementText = statementText;
+        target.statementSprite = statementSprite;
+        target.updateOnHover = updateOnHover;
+        target.updateOnPress = updateOnPress;
+    }
+
     public void OnDrag(PointerEventData eventData)
     {
         UpdateMousePosition(eventData);
@@ -113,8 +157,8 @@ public class DraggableBlock : MonoBehaviour, IBeginDragHandler, IDragHandler, IE
         if (_cameraScrollView != null)
             _cameraScrollView.ChangeCanDragState(1);
 
-        if (transform.parent == _canvas.transform 
-            || !transform.parent.CompareTag(lineTag) 
+        if (transform.parent == _canvas.transform
+            || !transform.parent.CompareTag(lineTag)
             || transform.parent.childCount > maxBlocPerLines)
         {
             if (destroyWhenDroppedInVoid)
