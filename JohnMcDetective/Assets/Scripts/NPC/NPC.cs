@@ -16,8 +16,6 @@ using UnityEngine.EventSystems;
     [SerializeField] private Transform speechBubble;
     [SerializeField] private float tweenDuration = 0.5f;
     
-    
-    
     //private bool _isRevealed = false;
     private bool _wasClickedOnce = false;
     private TMP_Text[] _textZones;
@@ -44,14 +42,15 @@ using UnityEngine.EventSystems;
             {
                 _textZones[i] = speechBubble.GetChild(i).GetComponent<TMP_Text>();
             }
-            
         }
-
         _baseSpeechBubbleScale = speechBubble.localScale;
-        speechBubble.localScale = Vector3.zero;
         _collider = GetComponent<BoxCollider2D>();
         _baseColliderScale = _collider.size;
-        
+    }
+
+    private void Start()
+    {
+        speechBubble.localScale = Vector3.zero;
     }
 
     public NPCType GetNpcType()
