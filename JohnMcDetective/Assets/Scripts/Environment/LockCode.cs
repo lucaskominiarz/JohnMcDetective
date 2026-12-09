@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -9,12 +10,13 @@ public class LockCode : MonoBehaviour
     
     //Niko pour anim de sortie
     public Animator anim;
-
+    [SerializeField] private ChangeWorldAnimLauncher changeWorldObject;
     [SerializeField] private TMP_Text[] texts;
     [SerializeField] private List<NPCType> npcTypes;
     [SerializeField] private List<int> correctCounts;
     [SerializeField] private ScrollView scrollView;
     [SerializeField] private GameObject tutoPanel;
+    [SerializeField] private GameObject lockGameObject;
     
     private int[] _selectedIndices;
     private Dictionary<NPCType, int> _targetCombination = new Dictionary<NPCType, int>();
@@ -34,6 +36,7 @@ public class LockCode : MonoBehaviour
         
         UpdateDisplay();
         _isOpen = CheckCombination();
+        
     }
 
     private bool CheckCombination()
@@ -96,20 +99,23 @@ public class LockCode : MonoBehaviour
         {
             tutoPanel.SetActive(true);
         }
-    }
-
-    private void ChangeWorld()
-    {
+        anim.SetTrigger("ExitMenu");
+        _isAnimOpened = false;
         scrollView.ChangeCanDragState(1);
-        scrollView.ChangeWorld();
+        StartCoroutine(UnactiveUi());
     }
 
+    IEnumerator UnactiveUi()
+    {
+        yield return new WaitForSeconds(anim.GetCurrentAnimatorClipInfo(0).Length);
+        lockGameObject.SetActive(false);
+    }
+    
     private bool TryOpen()
     {
         if (_isOpen)
         {
-            gameObject.SetActive(false);
-            ChangeWorld();
+            changeWorldObject.ChangeWorld();
             return true;
         }
         return false;
@@ -131,7 +137,7 @@ public class LockCode : MonoBehaviour
         //modif pour avoir l'anim de sortie
         if(!_isAnimOpened)
         {
-            gameObject.SetActive(true);
+            lockGameObject.SetActive(true);
             anim.SetTrigger("OpenMenu");
             _isAnimOpened = true;
             scrollView.ChangeCanDragState(0);
