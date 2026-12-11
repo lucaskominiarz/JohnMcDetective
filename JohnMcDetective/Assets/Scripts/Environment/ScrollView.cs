@@ -1,9 +1,11 @@
 using System;
 using System.Collections.Generic;
+using DG.Tweening;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class ScrollView : MonoBehaviour // code pas super propre mais marche donc on touche pas 
 {
@@ -23,6 +25,9 @@ public class ScrollView : MonoBehaviour // code pas super propre mais marche don
     [SerializeField] private GameObject otherFieldIndicator;
     [SerializeField] private float fieldHeight = 200f;
     [SerializeField] private GameObject tutoPanel;
+    [SerializeField] private Image leftIndicator;
+    [SerializeField] private Image rightIndicator;
+    [SerializeField] private float fadeIndicatorTime = 0.2f;
 
     private Camera _cam;
     private Vector3 _targetPosition;
@@ -73,6 +78,8 @@ public class ScrollView : MonoBehaviour // code pas super propre mais marche don
         {
             _targetUiPosition = bookUi.transform.position;
         }
+        
+        IndicatorUpdate(mapData.startPosition.x, mapData.startPosition.y);
     }
 
     private void Update()
@@ -241,7 +248,7 @@ public class ScrollView : MonoBehaviour // code pas super propre mais marche don
                 _targetPosition = new Vector3(startX * pageSize.x, startY * pageSize.y, transform.position.z);
                 return;
             }
-
+            
             _targetPosition = new Vector3(targetX * pageSize.x, startY * pageSize.y, transform.position.z);
         }
         else if (_currentDragDirection == DragDirection.Vertical && bookUi != null)
@@ -267,6 +274,26 @@ public class ScrollView : MonoBehaviour // code pas super propre mais marche don
         {
             OnCameraMove.Invoke();
             tutoPassed = true;
+        }
+        IndicatorUpdate(targetX, startY);
+    }
+
+    private void IndicatorUpdate(int x, int y)
+    {
+        if (mapData.GetRoom(x -1, y).type == RoomType.Empty)
+        {
+            leftIndicator.DOFade(0, fadeIndicatorTime);
+            rightIndicator.DOFade(1, fadeIndicatorTime);
+        }
+        else if (mapData.GetRoom(x +1, y).type == RoomType.Empty)
+        {
+            leftIndicator.DOFade(1, fadeIndicatorTime);
+            rightIndicator.DOFade(0, fadeIndicatorTime);
+        }
+        else
+        {
+            leftIndicator.DOFade(1, fadeIndicatorTime);
+            rightIndicator.DOFade(1, fadeIndicatorTime);
         }
     }
 

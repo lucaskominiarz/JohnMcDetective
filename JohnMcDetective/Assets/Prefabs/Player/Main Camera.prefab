@@ -5930,6 +5930,9 @@ MonoBehaviour:
   otherFieldIndicator: {fileID: 8253595131989310330}
   fieldHeight: 20
   tutoPanel: {fileID: 0}
+  leftIndicator: {fileID: 4287881042333790795}
+  rightIndicator: {fileID: 6418863696483120671}
+  fadeIndicatorTime: 0.2
   tutoPassed: 0
   OnCameraMove:
     m_PersistentCalls:
@@ -7451,8 +7454,8 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 5094920713312472710}
   - {fileID: 2542742937049836287}
+  - {fileID: 5094920713312472710}
   m_Father: {fileID: 4008910013938062279}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
