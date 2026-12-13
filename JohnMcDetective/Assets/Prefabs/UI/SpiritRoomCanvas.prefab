@@ -9,6 +9,30 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 514807247865029950, guid: 8e277fd2d23552346a03f8f77d085b29, type: 3}
+      propertyPath: m_text
+      value: ...
+      objectReference: {fileID: 0}
+    - target: {fileID: 514807247865029950, guid: 8e277fd2d23552346a03f8f77d085b29, type: 3}
+      propertyPath: m_fontSize
+      value: 250
+      objectReference: {fileID: 0}
+    - target: {fileID: 514807247865029950, guid: 8e277fd2d23552346a03f8f77d085b29, type: 3}
+      propertyPath: m_margin.w
+      value: -527.83496
+      objectReference: {fileID: 0}
+    - target: {fileID: 514807247865029950, guid: 8e277fd2d23552346a03f8f77d085b29, type: 3}
+      propertyPath: m_margin.x
+      value: -773.0146
+      objectReference: {fileID: 0}
+    - target: {fileID: 514807247865029950, guid: 8e277fd2d23552346a03f8f77d085b29, type: 3}
+      propertyPath: m_margin.y
+      value: -250.89078
+      objectReference: {fileID: 0}
+    - target: {fileID: 514807247865029950, guid: 8e277fd2d23552346a03f8f77d085b29, type: 3}
+      propertyPath: m_margin.z
+      value: -805.40106
+      objectReference: {fileID: 0}
+    - target: {fileID: 514807247865029950, guid: 8e277fd2d23552346a03f8f77d085b29, type: 3}
       propertyPath: m_fontColor.b
       value: 1
       objectReference: {fileID: 0}
@@ -19,6 +43,14 @@ PrefabInstance:
     - target: {fileID: 514807247865029950, guid: 8e277fd2d23552346a03f8f77d085b29, type: 3}
       propertyPath: m_fontColor.r
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 514807247865029950, guid: 8e277fd2d23552346a03f8f77d085b29, type: 3}
+      propertyPath: m_fontSizeMax
+      value: 250
+      objectReference: {fileID: 0}
+    - target: {fileID: 514807247865029950, guid: 8e277fd2d23552346a03f8f77d085b29, type: 3}
+      propertyPath: m_fontSizeMin
+      value: 200
       objectReference: {fileID: 0}
     - target: {fileID: 514807247865029950, guid: 8e277fd2d23552346a03f8f77d085b29, type: 3}
       propertyPath: m_fontColor32.rgba
@@ -34,11 +66,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 655012813908929270, guid: 8e277fd2d23552346a03f8f77d085b29, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0.20999908
+      value: 0.21002197
       objectReference: {fileID: 0}
     - target: {fileID: 655012813908929270, guid: 8e277fd2d23552346a03f8f77d085b29, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -0.8900013
+      value: -0.89001465
       objectReference: {fileID: 0}
     - target: {fileID: 979854272308853202, guid: 8e277fd2d23552346a03f8f77d085b29, type: 3}
       propertyPath: m_text
@@ -46,7 +78,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 979854272308853202, guid: 8e277fd2d23552346a03f8f77d085b29, type: 3}
       propertyPath: m_fontSize
-      value: 34.55
+      value: 230
+      objectReference: {fileID: 0}
+    - target: {fileID: 979854272308853202, guid: 8e277fd2d23552346a03f8f77d085b29, type: 3}
+      propertyPath: m_margin.x
+      value: -722.3762
+      objectReference: {fileID: 0}
+    - target: {fileID: 979854272308853202, guid: 8e277fd2d23552346a03f8f77d085b29, type: 3}
+      propertyPath: m_margin.z
+      value: -660.5682
       objectReference: {fileID: 0}
     - target: {fileID: 979854272308853202, guid: 8e277fd2d23552346a03f8f77d085b29, type: 3}
       propertyPath: m_fontColor.b
@@ -58,6 +98,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 979854272308853202, guid: 8e277fd2d23552346a03f8f77d085b29, type: 3}
       propertyPath: m_fontColor.r
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 979854272308853202, guid: 8e277fd2d23552346a03f8f77d085b29, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 230
+      objectReference: {fileID: 0}
+    - target: {fileID: 979854272308853202, guid: 8e277fd2d23552346a03f8f77d085b29, type: 3}
+      propertyPath: m_enableAutoSizing
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 979854272308853202, guid: 8e277fd2d23552346a03f8f77d085b29, type: 3}
@@ -81,12 +129,32 @@ PrefabInstance:
       value: SpiritRoomCanvas
       objectReference: {fileID: 0}
     - target: {fileID: 4899431782266785086, guid: 8e277fd2d23552346a03f8f77d085b29, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 1080
+      objectReference: {fileID: 0}
+    - target: {fileID: 4899431782266785086, guid: 8e277fd2d23552346a03f8f77d085b29, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 62.66
+      value: 529
+      objectReference: {fileID: 0}
+    - target: {fileID: 4899431782266785086, guid: 8e277fd2d23552346a03f8f77d085b29, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.09
+      objectReference: {fileID: 0}
+    - target: {fileID: 4899431782266785086, guid: 8e277fd2d23552346a03f8f77d085b29, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.09
+      objectReference: {fileID: 0}
+    - target: {fileID: 4899431782266785086, guid: 8e277fd2d23552346a03f8f77d085b29, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.09
       objectReference: {fileID: 0}
     - target: {fileID: 4899431782266785086, guid: 8e277fd2d23552346a03f8f77d085b29, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: -33.81
+      objectReference: {fileID: 0}
+    - target: {fileID: 4899431782266785086, guid: 8e277fd2d23552346a03f8f77d085b29, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5838608482875964632, guid: 8e277fd2d23552346a03f8f77d085b29, type: 3}
       propertyPath: m_Type
@@ -190,11 +258,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7165816144670238427, guid: 8e277fd2d23552346a03f8f77d085b29, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -0.5600014
+      value: 8.099976
       objectReference: {fileID: 0}
     - target: {fileID: 7165816144670238427, guid: 8e277fd2d23552346a03f8f77d085b29, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 24.54
+      value: 207
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
