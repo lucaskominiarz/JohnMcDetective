@@ -1281,6 +1281,7 @@ GameObject:
   - component: {fileID: 1533004461448173286}
   - component: {fileID: 1581713489116305805}
   - component: {fileID: 1748091747752435686}
+  - component: {fileID: 8115282793392559935}
   m_Layer: 5
   m_Name: Line3
   m_TagString: Untagged
@@ -1426,6 +1427,22 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &8115282793392559935
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 904388630121886462}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1adc419eb6ffc334890485d972642562, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LockSlot
+  content: {fileID: 3585218833395094123}
+  label: {fileID: 1893365948096402791}
+  background: {fileID: 326049686867913065}
+  duration: 0.3
 --- !u!1 &939935735235027593
 GameObject:
   m_ObjectHideFlags: 0
@@ -4581,6 +4598,7 @@ GameObject:
   - component: {fileID: 8198611537341877435}
   - component: {fileID: 3482841541151121218}
   - component: {fileID: 1030013094249290069}
+  - component: {fileID: 2154222052169891359}
   m_Layer: 5
   m_Name: Line1
   m_TagString: Untagged
@@ -4726,6 +4744,22 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &2154222052169891359
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3366604542671737150}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1adc419eb6ffc334890485d972642562, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LockSlot
+  content: {fileID: 1447849980952362439}
+  label: {fileID: 3309746442522902678}
+  background: {fileID: 6151990575981353940}
+  duration: 0.3
 --- !u!1 &3461241231716510587
 GameObject:
   m_ObjectHideFlags: 0
@@ -7720,6 +7754,7 @@ GameObject:
   - component: {fileID: 2902043174345505648}
   - component: {fileID: 2170650544802792656}
   - component: {fileID: 7431725518691685140}
+  - component: {fileID: 1202082534949017005}
   m_Layer: 5
   m_Name: Line4
   m_TagString: Untagged
@@ -7865,6 +7900,22 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1202082534949017005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6705427157331247565}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1adc419eb6ffc334890485d972642562, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LockSlot
+  content: {fileID: 8398914600309847208}
+  label: {fileID: 6604163662950933584}
+  background: {fileID: 1114886468262115472}
+  duration: 0.3
 --- !u!1 &6738897922122824509
 GameObject:
   m_ObjectHideFlags: 0
@@ -9574,6 +9625,10 @@ MonoBehaviour:
   - {fileID: 4265940617653079947}
   - {fileID: 1893365948096402791}
   - {fileID: 6604163662950933584}
+  backgrounds:
+  - {fileID: 21300000, guid: 69e1d95b491140b41a10fe9a838b8a5a, type: 3}
+  - {fileID: 21300000, guid: aa0de0c89aadcdb4b9e5c5a533ad5a87, type: 3}
+  - {fileID: 21300000, guid: 869372640feb4034eb01f1a65a5b5413, type: 3}
   npcTypes: 000000000100000002000000
   correctCounts: 020000000000000002000000
   scrollView: {fileID: 2814082886425198503}
@@ -10746,6 +10801,7 @@ GameObject:
   - component: {fileID: 7356027970046813695}
   - component: {fileID: 6603139220937626413}
   - component: {fileID: 4238273673625567307}
+  - component: {fileID: 7244481989364448980}
   m_Layer: 5
   m_Name: Line2
   m_TagString: Untagged
@@ -10891,6 +10947,22 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &7244481989364448980
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8852176335065581066}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1adc419eb6ffc334890485d972642562, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LockSlot
+  content: {fileID: 7836094880297917542}
+  label: {fileID: 4265940617653079947}
+  background: {fileID: 6769706303345652354}
+  duration: 0.3
 --- !u!1 &8947270809532842684
 GameObject:
   m_ObjectHideFlags: 0
