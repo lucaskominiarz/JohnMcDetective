@@ -30,23 +30,28 @@ MonoBehaviour:
     roomObjects: []
     isLocked: 0
     inSpiritWorld: 0
-  - type: 0
-    roomName: 
-    backGround: {fileID: 0}
-    canvas: {fileID: 0}
-    roomObjects: []
-    isLocked: 0
-    inSpiritWorld: 0
   - type: 1
     roomName: 
     backGround: {fileID: 2959022830252622722, guid: 8ff8b0cd8f2996d459c14a69793f6b90, type: 3}
     canvas: {fileID: 3749876719221723215, guid: 8e277fd2d23552346a03f8f77d085b29, type: 3}
     roomObjects:
-    - prefab: {fileID: 1513895650028354144, guid: 4e465433193f1234c80e813bc8fe41e3, type: 3}
+    - prefab: {fileID: 5318661698201660406, guid: 065d3be4e5469c54ca0001775362ef19, type: 3}
       layer: 1
       positionX: 0
-      offsetY: 0
-      npcData: {fileID: 11400000, guid: 6ed216cfbc81e384ab682ae7998f16b3, type: 2}
+      offsetY: -3.5
+      npcData: {fileID: 11400000, guid: 7d0cfb5cd3b976f4bb3dbe6b79a9ed74, type: 2}
+    isLocked: 0
+    inSpiritWorld: 1
+  - type: 1
+    roomName: 
+    backGround: {fileID: 2959022830252622722, guid: 8ff8b0cd8f2996d459c14a69793f6b90, type: 3}
+    canvas: {fileID: 3749876719221723215, guid: 8e277fd2d23552346a03f8f77d085b29, type: 3}
+    roomObjects:
+    - prefab: {fileID: 5318661698201660406, guid: 065d3be4e5469c54ca0001775362ef19, type: 3}
+      layer: 1
+      positionX: 0
+      offsetY: -3.5
+      npcData: {fileID: 11400000, guid: 7d61aa6b4682d6e4ab2a8154390e733e, type: 2}
     isLocked: 0
     inSpiritWorld: 1
   - type: 0
