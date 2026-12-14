@@ -12,6 +12,7 @@ public class LockCode : MonoBehaviour
     public Animator anim;
     [SerializeField] private ChangeWorldAnimLauncher changeWorldObject;
     [SerializeField] private TMP_Text[] texts;
+    [SerializeField] private List<Sprite> backgrounds;
     [SerializeField] private List<NPCType> npcTypes;
     [SerializeField] private List<int> correctCounts;
     [SerializeField] private ScrollView scrollView;
@@ -19,6 +20,7 @@ public class LockCode : MonoBehaviour
     [SerializeField] private GameObject lockGameObject;
     
     private int[] _selectedIndices;
+    private LockSlot[] _slots;
     private Dictionary<NPCType, int> _targetCombination = new Dictionary<NPCType, int>();
     private bool _isOpen;
     private bool _isAnimOpened;
@@ -28,6 +30,12 @@ public class LockCode : MonoBehaviour
     private void Start()
     {
         _selectedIndices = new int[texts.Length];
+        _slots = new LockSlot[texts.Length];
+
+        for (int i = 0; i < texts.Length; i++)
+        {
+            _slots[i] = texts[i].GetComponentInParent<LockSlot>(true);
+        }
 
         for (int i = 0; i < Mathf.Min(npcTypes.Count, correctCounts.Count); i++)
         {
@@ -80,14 +88,30 @@ public class LockCode : MonoBehaviour
         int count = npcTypes.Count;
         _selectedIndices[slotIndex] = (_selectedIndices[slotIndex] + direction % count + count) % count;
 
-        UpdateDisplay();
+        UpdateSlot(slotIndex, direction);
     }
 
     private void UpdateDisplay()
     {
         for (int i = 0; i < texts.Length; i++)
         {
-            texts[i].text = npcTypes[_selectedIndices[i]].ToString();
+            UpdateSlot(i, 0);
+        }
+    }
+
+    private void UpdateSlot(int slotIndex, int direction)
+    {
+        int typeIndex = _selectedIndices[slotIndex];
+        string value = npcTypes[typeIndex].ToString();
+        Sprite sprite = backgrounds != null && typeIndex < backgrounds.Count ? backgrounds[typeIndex] : null;
+
+        if (_slots[slotIndex] != null)
+        {
+            _slots[slotIndex].Show(value, sprite, direction);
+        }
+        else
+        {
+            texts[slotIndex].text = value;
         }
     }
 
