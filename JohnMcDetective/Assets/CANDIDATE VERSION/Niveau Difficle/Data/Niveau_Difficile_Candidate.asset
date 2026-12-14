@@ -34,7 +34,12 @@ MonoBehaviour:
     roomName: 
     backGround: {fileID: 2959022830252622722, guid: 8ff8b0cd8f2996d459c14a69793f6b90, type: 3}
     canvas: {fileID: 3749876719221723215, guid: 8e277fd2d23552346a03f8f77d085b29, type: 3}
-    roomObjects: []
+    roomObjects:
+    - prefab: {fileID: 5318661698201660406, guid: 065d3be4e5469c54ca0001775362ef19, type: 3}
+      layer: 1
+      positionX: -0.301
+      offsetY: -5
+      npcData: {fileID: 11400000, guid: 8be16f4443852a24ba5de7dc127f1804, type: 2}
     isLocked: 0
     inSpiritWorld: 1
   - type: 1
