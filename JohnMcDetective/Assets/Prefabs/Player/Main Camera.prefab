@@ -11117,7 +11117,19 @@ PrefabInstance:
       value: 37.9
       objectReference: {fileID: 0}
     - target: {fileID: 6511647369973593160, guid: d09facab862a1364d886c3ec5066b7a0, type: 3}
+      propertyPath: roleLineTag
+      value: Roles
+      objectReference: {fileID: 0}
+    - target: {fileID: 6511647369973593160, guid: d09facab862a1364d886c3ec5066b7a0, type: 3}
       propertyPath: useStatement
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6511647369973593160, guid: d09facab862a1364d886c3ec5066b7a0, type: 3}
+      propertyPath: suspicionLineTag
+      value: Suspicions
+      objectReference: {fileID: 0}
+    - target: {fileID: 6511647369973593160, guid: d09facab862a1364d886c3ec5066b7a0, type: 3}
+      propertyPath: canSpawnInnocentInSuspicion
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7785811262665626622, guid: d09facab862a1364d886c3ec5066b7a0, type: 3}
@@ -11493,6 +11505,18 @@ PrefabInstance:
       propertyPath: m_fontSize
       value: 45.1
       objectReference: {fileID: 0}
+    - target: {fileID: 6511647369973593160, guid: 9adf7862a19ad1549a7ea41e60dec9ab, type: 3}
+      propertyPath: roleLineTag
+      value: Roles
+      objectReference: {fileID: 0}
+    - target: {fileID: 6511647369973593160, guid: 9adf7862a19ad1549a7ea41e60dec9ab, type: 3}
+      propertyPath: suspicionLineTag
+      value: Suspicions
+      objectReference: {fileID: 0}
+    - target: {fileID: 6511647369973593160, guid: 9adf7862a19ad1549a7ea41e60dec9ab, type: 3}
+      propertyPath: canSpawnInnocentInSuspicion
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7785811262665626622, guid: 9adf7862a19ad1549a7ea41e60dec9ab, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -11826,6 +11850,18 @@ PrefabInstance:
     - target: {fileID: 6102767386561113012, guid: 49d2da4531a682f4a8b8ff48e6ac57d4, type: 3}
       propertyPath: m_fontSize
       value: 34.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 6511647369973593160, guid: 49d2da4531a682f4a8b8ff48e6ac57d4, type: 3}
+      propertyPath: roleLineTag
+      value: Roles
+      objectReference: {fileID: 0}
+    - target: {fileID: 6511647369973593160, guid: 49d2da4531a682f4a8b8ff48e6ac57d4, type: 3}
+      propertyPath: suspicionLineTag
+      value: Suspicions
+      objectReference: {fileID: 0}
+    - target: {fileID: 6511647369973593160, guid: 49d2da4531a682f4a8b8ff48e6ac57d4, type: 3}
+      propertyPath: canSpawnInnocentInSuspicion
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7785811262665626622, guid: 49d2da4531a682f4a8b8ff48e6ac57d4, type: 3}
       propertyPath: m_Pivot.x
@@ -12212,6 +12248,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2031662908789244569}
     - target: {fileID: 6511647369973593160, guid: d8c2516e6e339ff448536b2f6dc4f341, type: 3}
+      propertyPath: roleLineTag
+      value: Roles
+      objectReference: {fileID: 0}
+    - target: {fileID: 6511647369973593160, guid: d8c2516e6e339ff448536b2f6dc4f341, type: 3}
       propertyPath: useStatement
       value: 1
       objectReference: {fileID: 0}
@@ -12224,6 +12264,14 @@ PrefabInstance:
       propertyPath: statementSprite
       value: 
       objectReference: {fileID: 21300000, guid: 10ffa1c500b8ba049a4bc967365b4666, type: 3}
+    - target: {fileID: 6511647369973593160, guid: d8c2516e6e339ff448536b2f6dc4f341, type: 3}
+      propertyPath: suspicionLineTag
+      value: Suspicions
+      objectReference: {fileID: 0}
+    - target: {fileID: 6511647369973593160, guid: d8c2516e6e339ff448536b2f6dc4f341, type: 3}
+      propertyPath: canSpawnInnocentInSuspicion
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7785811262665626622, guid: d8c2516e6e339ff448536b2f6dc4f341, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -12331,6 +12379,10 @@ PrefabInstance:
       value: 22.2
       objectReference: {fileID: 0}
     - target: {fileID: 6511647369973593160, guid: 2a7453d7a74b0b049b242b76c3a7ae60, type: 3}
+      propertyPath: roleLineTag
+      value: Roles
+      objectReference: {fileID: 0}
+    - target: {fileID: 6511647369973593160, guid: 2a7453d7a74b0b049b242b76c3a7ae60, type: 3}
       propertyPath: useStatement
       value: 1
       objectReference: {fileID: 0}
@@ -12342,6 +12394,14 @@ PrefabInstance:
       propertyPath: statementSprite
       value: 
       objectReference: {fileID: 21300000, guid: a016a6e7e5301ea45ae8cb255f30c73d, type: 3}
+    - target: {fileID: 6511647369973593160, guid: 2a7453d7a74b0b049b242b76c3a7ae60, type: 3}
+      propertyPath: suspicionLineTag
+      value: Suspicions
+      objectReference: {fileID: 0}
+    - target: {fileID: 6511647369973593160, guid: 2a7453d7a74b0b049b242b76c3a7ae60, type: 3}
+      propertyPath: canSpawnInnocentInSuspicion
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7785811262665626622, guid: 2a7453d7a74b0b049b242b76c3a7ae60, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -12453,6 +12513,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2031662908789244569}
     - target: {fileID: 6511647369973593160, guid: bf70d1b8f9fe56c4fa4e69a4b02b48de, type: 3}
+      propertyPath: roleLineTag
+      value: Roles
+      objectReference: {fileID: 0}
+    - target: {fileID: 6511647369973593160, guid: bf70d1b8f9fe56c4fa4e69a4b02b48de, type: 3}
       propertyPath: useStatement
       value: 1
       objectReference: {fileID: 0}
@@ -12464,6 +12528,22 @@ PrefabInstance:
       propertyPath: statementSprite
       value: 
       objectReference: {fileID: 21300000, guid: 960ce266563ff0b44b7f533917dcb171, type: 3}
+    - target: {fileID: 6511647369973593160, guid: bf70d1b8f9fe56c4fa4e69a4b02b48de, type: 3}
+      propertyPath: isLockedInnocent
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6511647369973593160, guid: bf70d1b8f9fe56c4fa4e69a4b02b48de, type: 3}
+      propertyPath: suspicionLineTag
+      value: Suspicions
+      objectReference: {fileID: 0}
+    - target: {fileID: 6511647369973593160, guid: bf70d1b8f9fe56c4fa4e69a4b02b48de, type: 3}
+      propertyPath: innocentBlockPrefab
+      value: 
+      objectReference: {fileID: 6626741543458652867, guid: 0f6c02e571c1c7c469eed9d8d2578681, type: 3}
+    - target: {fileID: 6511647369973593160, guid: bf70d1b8f9fe56c4fa4e69a4b02b48de, type: 3}
+      propertyPath: canSpawnInnocentInSuspicion
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7785811262665626622, guid: bf70d1b8f9fe56c4fa4e69a4b02b48de, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
