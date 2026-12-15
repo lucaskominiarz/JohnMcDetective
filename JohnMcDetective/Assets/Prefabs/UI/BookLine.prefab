@@ -161,7 +161,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Temoin 1
+  m_text: "T\xE9moin 1"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -188,10 +188,10 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 50
+  m_fontSize: 42.5
   m_fontSizeBase: 50
   m_fontWeight: 400
-  m_enableAutoSizing: 0
+  m_enableAutoSizing: 1
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
@@ -227,7 +227,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 220.87125, y: 0, z: 188.54865, w: 0}
+  m_margin: {x: 267.2911, y: 74.642395, z: 307.41257, w: 75.5441}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -485,8 +485,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 578.769, y: -82}
-  m_SizeDelta: {x: 756, y: 90}
+  m_AnchoredPosition: {x: 578.769, y: -82.299866}
+  m_SizeDelta: {x: 756, y: 197.7203}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4697004545916931796
 CanvasRenderer:
@@ -689,8 +689,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -43.797974, y: -9.114998}
-  m_SizeDelta: {x: -545.3987, y: -55.77}
+  m_AnchoredPosition: {x: 90.89966, y: -10.475609}
+  m_SizeDelta: {x: -719.5532, y: -80.2604}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5313259537784553776
 CanvasRenderer:
@@ -743,7 +743,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.HorizontalLayoutGroup
   m_Padding:
-    m_Left: 345
+    m_Left: 10
     m_Right: 0
     m_Top: 0
     m_Bottom: 0
@@ -818,8 +818,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 491, y: -9.114998}
-  m_SizeDelta: {x: -545.3987, y: -55.77}
+  m_AnchoredPosition: {x: 329.87637, y: -10.476}
+  m_SizeDelta: {x: -735.8572, y: -80.261}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1371934746701473579
 CanvasRenderer:
@@ -872,7 +872,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.HorizontalLayoutGroup
   m_Padding:
-    m_Left: 0
+    m_Left: 10
     m_Right: 0
     m_Top: 0
     m_Bottom: 0

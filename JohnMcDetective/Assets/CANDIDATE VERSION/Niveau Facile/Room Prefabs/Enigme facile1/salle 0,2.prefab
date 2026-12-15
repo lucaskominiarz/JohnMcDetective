@@ -1350,6 +1350,10 @@ PrefabInstance:
       propertyPath: m_text
       value: "Salle du th\xE9"
       objectReference: {fileID: 0}
+    - target: {fileID: 1039730778793608549, guid: 8e277fd2d23552346a03f8f77d085b29, type: 3}
+      propertyPath: m_fontSize
+      value: 3.25
+      objectReference: {fileID: 0}
     - target: {fileID: 3481284399773594196, guid: 8e277fd2d23552346a03f8f77d085b29, type: 3}
       propertyPath: m_PresetInfoIsWorld
       value: 1
@@ -1447,6 +1451,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8e277fd2d23552346a03f8f77d085b29, type: 3}
+--- !u!224 &2908059860992278810 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 4899431782266785086, guid: 8e277fd2d23552346a03f8f77d085b29, type: 3}
+  m_PrefabInstance: {fileID: 7756823870044179492}
+  m_PrefabAsset: {fileID: 0}
 --- !u!224 &4176735862918678047 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 5932218265457003067, guid: 8e277fd2d23552346a03f8f77d085b29, type: 3}
@@ -1582,7 +1591,7 @@ PrefabInstance:
     - target: {fileID: -9014592451860127922, guid: f4defcd1596c5764ba9f1d8f769a8fe1, type: 3}
       propertyPath: speechBubble
       value: 
-      objectReference: {fileID: 4176735862918678047}
+      objectReference: {fileID: 2908059860992278810}
     - target: {fileID: 550439245952922110, guid: f4defcd1596c5764ba9f1d8f769a8fe1, type: 3}
       propertyPath: m_MaskInteraction
       value: 1
