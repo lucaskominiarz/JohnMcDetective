@@ -785,6 +785,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8e277fd2d23552346a03f8f77d085b29, type: 3}
+--- !u!224 &5356747394381441635 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 4899431782266785086, guid: 8e277fd2d23552346a03f8f77d085b29, type: 3}
+  m_PrefabInstance: {fileID: 696011067647567709}
+  m_PrefabAsset: {fileID: 0}
 --- !u!224 &6628106187449150822 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 5932218265457003067, guid: 8e277fd2d23552346a03f8f77d085b29, type: 3}
@@ -1199,7 +1204,7 @@ PrefabInstance:
     - target: {fileID: 3673333811645028554, guid: 1eedcd44221f9754292619027cb4f04e, type: 3}
       propertyPath: speechBubble
       value: 
-      objectReference: {fileID: 6628106187449150822}
+      objectReference: {fileID: 5356747394381441635}
     - target: {fileID: 4756762312042644953, guid: 1eedcd44221f9754292619027cb4f04e, type: 3}
       propertyPath: m_MaskInteraction
       value: 1
