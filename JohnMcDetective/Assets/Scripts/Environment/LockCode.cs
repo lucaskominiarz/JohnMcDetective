@@ -18,6 +18,7 @@ public class LockCode : MonoBehaviour
     [SerializeField] private ScrollView scrollView;
     [SerializeField] private GameObject tutoPanel;
     [SerializeField] private GameObject lockGameObject;
+    [SerializeField] private string spiritPrefix = "Esprit";
     
     private int[] _selectedIndices;
     private LockSlot[] _slots;
@@ -101,8 +102,13 @@ public class LockCode : MonoBehaviour
 
     private void UpdateSlot(int slotIndex, int direction)
     {
+        string value;
         int typeIndex = _selectedIndices[slotIndex];
-        string value = npcTypes[typeIndex].ToString();
+        if (npcTypes[typeIndex] == NPCType.Humain)
+            value = npcTypes[typeIndex].ToString();
+        else
+            value = spiritPrefix + " " + npcTypes[typeIndex].ToString();
+        
         Sprite sprite = backgrounds != null && typeIndex < backgrounds.Count ? backgrounds[typeIndex] : null;
 
         if (_slots[slotIndex] != null)

@@ -15,5 +15,5 @@ public enum NPCType
     Humain,
     Protecteur,
     Chasseur,
-    Renard
+    Farceur
 }
