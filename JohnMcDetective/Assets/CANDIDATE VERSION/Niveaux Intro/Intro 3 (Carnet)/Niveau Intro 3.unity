@@ -2599,6 +2599,17 @@ Transform:
   - {fileID: 255482061}
   m_Father: {fileID: 1367736431}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1010701513 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2031662908789244569, guid: 6f61a0ff66ba11b469a9088c80ecaa0d, type: 3}
+  m_PrefabInstance: {fileID: 2041643283}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11f708007dc57d543a91e699bec35c3b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Statement
 --- !u!1001 &1066627385
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3706,8 +3717,24 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6102767386561113012, guid: bf70d1b8f9fe56c4fa4e69a4b02b48de, type: 3}
       propertyPath: m_fontSize
-      value: 23.55
+      value: 23.95
       objectReference: {fileID: 0}
+    - target: {fileID: 6511647369973593160, guid: bf70d1b8f9fe56c4fa4e69a4b02b48de, type: 3}
+      propertyPath: statement
+      value: 
+      objectReference: {fileID: 1010701513}
+    - target: {fileID: 6511647369973593160, guid: bf70d1b8f9fe56c4fa4e69a4b02b48de, type: 3}
+      propertyPath: useStatement
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6511647369973593160, guid: bf70d1b8f9fe56c4fa4e69a4b02b48de, type: 3}
+      propertyPath: statementText
+      value: "Ne peut pas \xEAtre le tueur"
+      objectReference: {fileID: 0}
+    - target: {fileID: 6511647369973593160, guid: bf70d1b8f9fe56c4fa4e69a4b02b48de, type: 3}
+      propertyPath: statementSprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 960ce266563ff0b44b7f533917dcb171, type: 3}
     - target: {fileID: 7785811262665626622, guid: bf70d1b8f9fe56c4fa4e69a4b02b48de, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5

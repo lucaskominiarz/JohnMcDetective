@@ -17,8 +17,9 @@ public class DraggableItem : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
     [Header("Paramètres")] 
     [SerializeField] private bool isLockedOnStart = true;
     [SerializeField] private bool uiOnUse = false;
+    [SerializeField] private float minHeight = 400f;
 
-    [ShowIf("HaveUi")] [SerializeField] private GameObject uiObject;
+    [ShowIf("uiOnUse")] [SerializeField] private GameObject uiObject;
 
     private Transform _originalParent;
     private Vector3 _originalPosition;
@@ -26,8 +27,7 @@ public class DraggableItem : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
     private bool _canDrag = false;
 
     private NPC actualNpc;
-
-   bool HaveUi(){return uiOnUse;}
+    
     public void OnBeginDrag(PointerEventData eventData)
     {
         if (!_canDrag)
@@ -67,6 +67,9 @@ public class DraggableItem : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
 
     private void DetectDropOnNPC(Vector2 screenPosition)
     {
+        if (screenPosition.y < minHeight)
+            return;
+        
         Vector2 worldPosition = Camera.main.ScreenToWorldPoint(screenPosition);
         RaycastHit2D hit = Physics2D.Raycast(worldPosition, Vector2.zero);
 
