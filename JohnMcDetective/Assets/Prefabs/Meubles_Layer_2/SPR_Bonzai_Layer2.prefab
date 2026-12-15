@@ -161,8 +161,16 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4387535228354019790, guid: 07d8f48d09b10744897ce35a8631f5e7, type: 3}
+      propertyPath: InitialModule.startSize.scalar
+      value: 0.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 4387535228354019790, guid: 07d8f48d09b10744897ce35a8631f5e7, type: 3}
       propertyPath: InitialModule.startSpeed.scalar
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4387535228354019790, guid: 07d8f48d09b10744897ce35a8631f5e7, type: 3}
+      propertyPath: InitialModule.startSize.minScalar
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 4387535228354019790, guid: 07d8f48d09b10744897ce35a8631f5e7, type: 3}
       propertyPath: InitialModule.startLifetime.scalar
