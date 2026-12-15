@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -8,20 +9,20 @@ public class LockSlot : MonoBehaviour
     [SerializeField] private RectTransform content;
     [SerializeField] private TMP_Text label;
     [SerializeField] private Image background;
+    [SerializeField] private RectTransform[] staticElements;
     [SerializeField] private float duration = 0.3f;
+    [SerializeField, Range(0.05f, 1f)] private float distance = 0.5f;
 
     private class Ghost
     {
         public RectTransform Rect;
         public CanvasGroup Group;
-        public Vector2 BasePosition;
     }
 
-    private RectTransform _root;
-    private RectMask2D _mask;
+    private readonly List<int[]> _staticPaths = new List<int[]>();
     private CanvasGroup _contentGroup;
     private float _contentAlpha = 1f;
-    private float _shift;
+    private RectTransform _viewport;
     private Coroutine _routine;
     private Ghost _outgoing;
     private Ghost _incoming;
@@ -44,8 +45,6 @@ public class LockSlot : MonoBehaviour
     {
         if (_ready) return;
 
-        _root = (RectTransform)transform;
-
         if (!content.TryGetComponent(out _contentGroup))
         {
             _contentGroup = content.gameObject.AddComponent<CanvasGroup>();
@@ -53,12 +52,44 @@ public class LockSlot : MonoBehaviour
 
         _contentAlpha = _contentGroup.alpha;
 
-        if (!TryGetComponent(out _mask))
+        if (staticElements != null)
         {
-            _mask = gameObject.AddComponent<RectMask2D>();
+            foreach (RectTransform element in staticElements)
+            {
+                if (element == null) continue;
+
+                int[] path = GetPath(element);
+                if (path == null) continue;
+
+                _staticPaths.Add(path);
+
+                if (!element.TryGetComponent(out CanvasGroup elementGroup))
+                {
+                    elementGroup = element.gameObject.AddComponent<CanvasGroup>();
+                }
+
+                elementGroup.ignoreParentGroups = true;
+            }
         }
 
         _ready = true;
+    }
+
+    private int[] GetPath(Transform target)
+    {
+        List<int> path = new List<int>();
+        Transform current = target;
+
+        while (current != null && current != content)
+        {
+            path.Add(current.GetSiblingIndex());
+            current = current.parent;
+        }
+
+        if (current == null || path.Count == 0) return null;
+
+        path.Reverse();
+        return path.ToArray();
     }
 
     public void Show(string value, Sprite sprite, int direction)
@@ -72,10 +103,9 @@ public class LockSlot : MonoBehaviour
             return;
         }
 
+        CreateViewport();
         _outgoing = CreateGhost();
         Apply(value, sprite);
-        Canvas.ForceUpdateCanvases();
-        FitMask();
         _incoming = CreateGhost();
         _contentGroup.alpha = 0f;
         _routine = StartCoroutine(Slide(direction));
@@ -91,30 +121,36 @@ public class LockSlot : MonoBehaviour
         }
     }
 
-    private void FitMask()
+    private void CreateViewport()
     {
-        Rect rect = _root.rect;
-        Bounds bounds = RectTransformUtility.CalculateRelativeRectTransformBounds(_root, content);
+        GameObject viewportObject = new GameObject("LockViewport", typeof(RectTransform), typeof(LayoutElement));
+        viewportObject.layer = content.gameObject.layer;
+        viewportObject.GetComponent<LayoutElement>().ignoreLayout = true;
 
-        _mask.padding = new Vector4(
-            bounds.min.x - rect.xMin,
-            bounds.min.y - rect.yMin,
-            rect.xMax - bounds.max.x,
-            rect.yMax - bounds.max.y);
-
-        _shift = bounds.size.x;
+        _viewport = (RectTransform)viewportObject.transform;
+        _viewport.SetParent(content.parent, false);
+        _viewport.anchorMin = content.anchorMin;
+        _viewport.anchorMax = content.anchorMax;
+        _viewport.pivot = content.pivot;
+        _viewport.sizeDelta = content.sizeDelta;
+        _viewport.anchoredPosition = content.anchoredPosition;
+        _viewport.localScale = content.localScale;
+        _viewport.SetSiblingIndex(content.GetSiblingIndex());
     }
 
     private Ghost CreateGhost()
     {
-        GameObject instance = Instantiate(content.gameObject, content.parent, false);
+        GameObject instance = Instantiate(content.gameObject, _viewport, false);
 
-        if (!instance.TryGetComponent(out LayoutElement element))
+        foreach (LockSlot slot in instance.GetComponentsInChildren<LockSlot>(true))
         {
-            element = instance.AddComponent<LayoutElement>();
+            slot.enabled = false;
         }
 
-        element.ignoreLayout = true;
+        foreach (ContentSizeFitter fitter in instance.GetComponents<ContentSizeFitter>())
+        {
+            fitter.enabled = false;
+        }
 
         if (!instance.TryGetComponent(out CanvasGroup group))
         {
@@ -123,25 +159,48 @@ public class LockSlot : MonoBehaviour
 
         group.alpha = _contentAlpha;
 
+        foreach (int[] path in _staticPaths)
+        {
+            Transform current = instance.transform;
+            bool valid = true;
+
+            for (int i = 0; i < path.Length; i++)
+            {
+                if (path[i] >= current.childCount)
+                {
+                    valid = false;
+                    break;
+                }
+
+                current = current.GetChild(path[i]);
+            }
+
+            if (valid)
+            {
+                current.gameObject.SetActive(false);
+            }
+        }
+
         RectTransform rect = (RectTransform)instance.transform;
-        rect.anchorMin = content.anchorMin;
-        rect.anchorMax = content.anchorMax;
+        rect.anchorMin = Vector2.zero;
+        rect.anchorMax = Vector2.one;
         rect.pivot = content.pivot;
-        rect.sizeDelta = content.sizeDelta;
-        rect.anchoredPosition = content.anchoredPosition;
-        rect.SetSiblingIndex(content.GetSiblingIndex() + 1);
+        rect.offsetMin = Vector2.zero;
+        rect.offsetMax = Vector2.zero;
+        rect.localScale = Vector3.one;
+        rect.localRotation = Quaternion.identity;
+        rect.anchoredPosition = Vector2.zero;
 
         return new Ghost
         {
             Rect = rect,
-            Group = group,
-            BasePosition = content.anchoredPosition
+            Group = group
         };
     }
 
     private IEnumerator Slide(int direction)
     {
-        float shift = _shift * direction;
+        float shift = _viewport.rect.width * distance * direction;
         float length = Mathf.Max(duration, 0.01f);
         float t = 0f;
 
@@ -151,30 +210,17 @@ public class LockSlot : MonoBehaviour
             float p = Mathf.Clamp01(t);
             float k = 1f - Mathf.Pow(1f - p, 3f);
 
-            _outgoing.Rect.anchoredPosition = _outgoing.BasePosition - Vector2.right * (shift * k);
-            _incoming.Rect.anchoredPosition = _incoming.BasePosition + Vector2.right * (shift * (1f - k));
+            _outgoing.Rect.anchoredPosition = new Vector2(-shift * k, 0f);
+            _incoming.Rect.anchoredPosition = new Vector2(shift * (1f - k), 0f);
 
-            _outgoing.Group.alpha = _contentAlpha * (1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0f, 0.6f, p)));
-            _incoming.Group.alpha = _contentAlpha * Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.1f, 0.9f, p));
+            _outgoing.Group.alpha = _contentAlpha * (1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0f, 0.7f, p)));
+            _incoming.Group.alpha = _contentAlpha * Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.3f, 1f, p));
 
             yield return null;
         }
 
         _routine = null;
         Finish();
-    }
-
-    private void DestroyGhost(ref Ghost ghost)
-    {
-        if (ghost != null)
-        {
-            if (ghost.Rect != null)
-            {
-                Destroy(ghost.Rect.gameObject);
-            }
-
-            ghost = null;
-        }
     }
 
     private void Finish()
@@ -185,17 +231,18 @@ public class LockSlot : MonoBehaviour
             _routine = null;
         }
 
-        DestroyGhost(ref _outgoing);
-        DestroyGhost(ref _incoming);
+        if (_viewport != null)
+        {
+            Destroy(_viewport.gameObject);
+            _viewport = null;
+        }
+
+        _outgoing = null;
+        _incoming = null;
 
         if (_contentGroup != null)
         {
             _contentGroup.alpha = _contentAlpha;
-        }
-
-        if (_mask != null)
-        {
-            _mask.padding = Vector4.zero;
         }
     }
 }
