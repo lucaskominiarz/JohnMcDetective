@@ -1,8 +1,10 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using DG.Tweening;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class LockCode : MonoBehaviour
 {
@@ -19,6 +21,7 @@ public class LockCode : MonoBehaviour
     [SerializeField] private GameObject tutoPanel;
     [SerializeField] private GameObject lockGameObject;
     [SerializeField] private string spiritPrefix = "Esprit";
+    [SerializeField] private Image[] fadeItem;
     
     private int[] _selectedIndices;
     private LockSlot[] _slots;
@@ -44,11 +47,11 @@ public class LockCode : MonoBehaviour
         }
         
         UpdateDisplay();
-        _isOpen = CheckCombination();
+        _isOpen = CheckCombination(false);
         
     }
 
-    private bool CheckCombination()
+    private bool CheckCombination(bool playAnim = true)
     {
         Dictionary<NPCType, int> currentCounts = new Dictionary<NPCType, int>();
 
@@ -66,7 +69,12 @@ public class LockCode : MonoBehaviour
         foreach (var kvp in _targetCombination)
         {
             if (currentCounts[kvp.Key] != kvp.Value)
+            {
+                if (playAnim)
+                    anim.SetTrigger("BadCombination");
                 return false;
+            }
+                
         }
 
         return true;
@@ -137,6 +145,10 @@ public class LockCode : MonoBehaviour
 
     IEnumerator UnactiveUi()
     {
+        foreach (Image img in fadeItem)
+        {
+            img.DOFade(0f, anim.GetCurrentAnimatorClipInfo(0).Length);
+        }
         yield return new WaitForSeconds(anim.GetCurrentAnimatorClipInfo(0).Length);
         lockGameObject.SetActive(false);
     }
@@ -171,12 +183,17 @@ public class LockCode : MonoBehaviour
             anim.SetTrigger("OpenMenu");
             _isAnimOpened = true;
             scrollView.ChangeCanDragState(0);
+            foreach (Image img in fadeItem)
+            {
+                img.DOFade(1f, anim.GetCurrentAnimatorClipInfo(0).Length);
+            }
         }
         else
         {
             anim.SetTrigger("ExitMenu");
             _isAnimOpened = false;
             scrollView.ChangeCanDragState(1);
+            StartCoroutine(UnactiveUi());
         }
         
     }
