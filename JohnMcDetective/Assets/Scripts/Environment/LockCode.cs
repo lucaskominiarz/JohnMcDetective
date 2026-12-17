@@ -48,6 +48,10 @@ public class LockCode : MonoBehaviour
         
         UpdateDisplay();
         _isOpen = CheckCombination(false);
+        if (gameObject.activeSelf)
+        {
+            _isAnimOpened = true;
+        }
         
     }
 
