@@ -280,21 +280,11 @@ public class ScrollView : MonoBehaviour // code pas super propre mais marche don
 
     private void IndicatorUpdate(int x, int y)
     {
-        if (mapData.GetRoom(x -1, y).type == RoomType.Empty)
-        {
-            leftIndicator.DOFade(0, fadeIndicatorTime);
-            rightIndicator.DOFade(1, fadeIndicatorTime);
-        }
-        else if (mapData.GetRoom(x +1, y).type == RoomType.Empty)
-        {
-            leftIndicator.DOFade(1, fadeIndicatorTime);
-            rightIndicator.DOFade(0, fadeIndicatorTime);
-        }
-        else
-        {
-            leftIndicator.DOFade(1, fadeIndicatorTime);
-            rightIndicator.DOFade(1, fadeIndicatorTime);
-        }
+        bool hasLeftRoom = mapData.GetRoom(x - 1, y).type != RoomType.Empty;
+        bool hasRightRoom = mapData.GetRoom(x + 1, y).type != RoomType.Empty;
+
+        leftIndicator.DOFade(hasLeftRoom ? 1f : 0f, fadeIndicatorTime);
+        rightIndicator.DOFade(hasRightRoom ? 1f : 0f, fadeIndicatorTime);
     }
 
     public void ChangeWorld()
@@ -306,7 +296,9 @@ public class ScrollView : MonoBehaviour // code pas super propre mais marche don
         _lastScreenPos = newPos;
         _startCamPos = newPos;
         _isInOverWorld = !_isInOverWorld;
-        
+        int gridX = Mathf.RoundToInt(_targetPosition.x / pageSize.x);
+        int gridY = Mathf.RoundToInt(_targetPosition.y / pageSize.y);
+        IndicatorUpdate(gridX, gridY);
     }
 
     public void ChangeCanDragState(int newState)
