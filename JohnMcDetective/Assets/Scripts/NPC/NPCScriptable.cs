@@ -8,7 +8,8 @@ public class NPCScriptable : ScriptableObject
     [field:SerializeField] public string NpcName { get; private set; }
     [field: SerializeField] public bool IsMurderer { get; private set; }
     [field:SerializeField] public string VoiceLine { get; private set; }
-    
+    [field: SerializeField] public bool IsSpirit { get; private set; }
+
 }
 public enum NPCType 
 {

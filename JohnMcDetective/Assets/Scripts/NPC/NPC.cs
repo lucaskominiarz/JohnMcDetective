@@ -48,6 +48,11 @@ using UnityEngine.EventSystems;
         _baseColliderScale = _collider.size;
     }
 
+    public bool IsSpirit()
+    {
+        return npcData.IsSpirit;
+    }
+
     private void Start()
     {
         speechBubble.localScale = Vector3.zero;

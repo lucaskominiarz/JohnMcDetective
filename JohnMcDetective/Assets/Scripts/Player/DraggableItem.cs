@@ -77,7 +77,7 @@ public class DraggableItem : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
         {
             actualNpc = hit.collider.GetComponent<NPC>();
             
-            if (actualNpc != null && itemData != null)
+            if (actualNpc != null && itemData != null && !actualNpc.IsSpirit() )
             {
                 if (itemData.ObjectType == ObjectType.Mandat && uiOnUse)
                 {
