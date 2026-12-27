@@ -30,6 +30,8 @@ public class DraggableBlock : MonoBehaviour, IPointerEnterHandler, IPointerDownH
 
     private static readonly HashSet<GameObject> ProtectedObjects = new HashSet<GameObject>();
 
+    private readonly Dictionary<Transform, (Transform parent, Vector3 position, Vector3 scale)> _children = new Dictionary<Transform, (Transform, Vector3, Vector3)>();
+
     private RectTransform _rectTransform;
     private Canvas _canvas;
     private CanvasGroup _canvasGroup;
@@ -46,6 +48,12 @@ public class DraggableBlock : MonoBehaviour, IPointerEnterHandler, IPointerDownH
 
     private void Awake()
     {
+        foreach (Transform child in GetComponentsInChildren<Transform>(true))
+        {
+            if (child != transform)
+                _children[child] = (child.parent, child.localPosition, child.localScale);
+        }
+
         _rectTransform = GetComponent<RectTransform>();
         _canvas = GetComponentInParent<Canvas>();
         _canvasGroup = GetComponent<CanvasGroup>();
@@ -105,10 +113,25 @@ public class DraggableBlock : MonoBehaviour, IPointerEnterHandler, IPointerDownH
         _initialSiblingIndex = transform.GetSiblingIndex();
     }
 
+    public void RestoreChildren()
+    {
+        foreach (var pair in _children)
+        {
+            Transform child = pair.Key;
+            var original = pair.Value;
+            if (child == null || original.parent == null || child.parent == original.parent) continue;
+
+            child.SetParent(original.parent, false);
+            child.localPosition = original.position;
+            child.localScale = original.scale;
+        }
+    }
+
     public void OnBeginDrag(PointerEventData eventData)
     {
         if (isLockedInnocent) return;
 
+        RestoreChildren();
         TryUpdateStatement();
 
         if (isInfiniteSpawner)
@@ -223,7 +246,7 @@ public class DraggableBlock : MonoBehaviour, IPointerEnterHandler, IPointerDownH
     private void RejectDrop()
     {
         if (destroyWhenDroppedInVoid)
-            Destroy(gameObject);
+            DestroyBlockImmediate(gameObject);
         else
             ReturnToInitialPosition();
     }
@@ -303,12 +326,13 @@ public class DraggableBlock : MonoBehaviour, IPointerEnterHandler, IPointerDownH
     public static void DestroyBlockImmediate(GameObject obj)
     {
         if (obj == null) return;
-        if (ProtectedObjects.Contains(obj))
-        {
-            obj.SetActive(false);
-            return;
-        }
+
+        DraggableBlock block = obj.GetComponent<DraggableBlock>();
+        if (block != null) block.RestoreChildren();
+
         obj.SetActive(false);
+        if (ProtectedObjects.Contains(obj)) return;
+
         obj.transform.SetParent(null);
         Destroy(obj);
     }
