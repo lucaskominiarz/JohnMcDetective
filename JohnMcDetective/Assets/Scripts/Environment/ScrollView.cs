@@ -127,7 +127,7 @@ public class ScrollView : MonoBehaviour // code pas super propre mais marche don
 
         if (currentPointer.press.wasPressedThisFrame)
         {
-            if (IsPointerOverItem())
+            if (IsPointerOverItem() || (_isCurrentlyOpen && IsPointerOverBook()))
                 return;
 
             _isDragging = true;
@@ -334,5 +334,19 @@ public class ScrollView : MonoBehaviour // code pas super propre mais marche don
                 return;
         
         otherFieldIndicator.SetActive(false);
+    }
+    private bool IsPointerOverBook()
+    {
+        if (bookUi == null || EventSystem.current == null) return false;
+
+        PointerEventData eventData = new PointerEventData(EventSystem.current)
+        {
+            position = Pointer.current.position.ReadValue()
+        };
+
+        List<RaycastResult> results = new List<RaycastResult>();
+        EventSystem.current.RaycastAll(eventData, results);
+
+        return results.Count > 0 && results[0].gameObject.transform.IsChildOf(bookUi.transform);
     }
 }
