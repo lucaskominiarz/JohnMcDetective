@@ -252,7 +252,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0.04174447, y: 4.6334705}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -262,7 +262,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 4.673372, y: 8.263273}
   m_EdgeRadius: 0
 --- !u!114 &2926349292911320249
 MonoBehaviour:
@@ -461,15 +461,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -8653719598885068355, guid: c9526672fde263f4faf5f1ab0fea1007, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4745902197755588548}
-    - targetCorrespondingSourceObject: {fileID: -8653719598885068355, guid: c9526672fde263f4faf5f1ab0fea1007, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 146474448553506082}
-    - targetCorrespondingSourceObject: {fileID: -8653719598885068355, guid: c9526672fde263f4faf5f1ab0fea1007, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 391644389647085721}
-    - targetCorrespondingSourceObject: {fileID: -8653719598885068355, guid: c9526672fde263f4faf5f1ab0fea1007, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1365996696971187035}
   m_SourcePrefab: {fileID: 4843985084834002234, guid: c9526672fde263f4faf5f1ab0fea1007, type: 3}
 --- !u!1 &7663831247692483215 stripped
 GameObject:
@@ -498,86 +489,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!61 &146474448553506082
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7663831247692483215}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0, y: 0}
-    oldSize: {x: 0, y: 0}
-    newSize: {x: 0, y: 0}
-    adaptiveTilingThreshold: 0
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 1, y: 1}
-  m_EdgeRadius: 0
---- !u!114 &391644389647085721
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7663831247692483215}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c36ef7706e1fabd45b79ebc79f058ad7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NPC
-  npcData: {fileID: 0}
-  speechBubble: {fileID: 0}
-  tweenDuration: 0.5
-  OnFirstDialogue:
-    m_PersistentCalls:
-      m_Calls: []
-  OnArrested:
-    m_PersistentCalls:
-      m_Calls: []
-  nextSceneTransition: 0
---- !u!114 &1365996696971187035
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7663831247692483215}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5e24d697f6713d04799fa8b543cb9dc9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::UnlockNPC
 --- !u!4 &8832539902445130476 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -7552582706839291426, guid: c9526672fde263f4faf5f1ab0fea1007, type: 3}
