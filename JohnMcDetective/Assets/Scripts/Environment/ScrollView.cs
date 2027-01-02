@@ -9,7 +9,7 @@ using UnityEngine.UI;
 
 public class ScrollView : MonoBehaviour // code pas super propre mais marche donc on touche pas 
 {
-    public static ScrollView INSTANCE;
+    public Action OnRoomChanged;
     
     [SerializeField] private Vector2 pageSize = new Vector2(4.5f, 10f);
     [SerializeField] private float snapSpeed = 15f;
@@ -78,7 +78,8 @@ public class ScrollView : MonoBehaviour // code pas super propre mais marche don
         {
             _targetUiPosition = bookUi.transform.position;
         }
-        
+
+        OnRoomChanged?.Invoke();
         IndicatorUpdate(mapData.startPosition.x, mapData.startPosition.y);
     }
 
@@ -275,6 +276,7 @@ public class ScrollView : MonoBehaviour // code pas super propre mais marche don
             OnCameraMove.Invoke();
             tutoPassed = true;
         }
+        OnRoomChanged?.Invoke();
         IndicatorUpdate(targetX, startY);
     }
 
@@ -298,6 +300,7 @@ public class ScrollView : MonoBehaviour // code pas super propre mais marche don
         _isInOverWorld = !_isInOverWorld;
         int gridX = Mathf.RoundToInt(_targetPosition.x / pageSize.x);
         int gridY = Mathf.RoundToInt(_targetPosition.y / pageSize.y);
+        OnRoomChanged?.Invoke();
         IndicatorUpdate(gridX, gridY);
     }
 
@@ -348,5 +351,12 @@ public class ScrollView : MonoBehaviour // code pas super propre mais marche don
         EventSystem.current.RaycastAll(eventData, results);
 
         return results.Count > 0 && results[0].gameObject.transform.IsChildOf(bookUi.transform);
+    }
+
+    public RoomData GetActualRoom()
+    {
+        int gridX = Mathf.RoundToInt(_targetPosition.x / pageSize.x);
+        int gridY = Mathf.RoundToInt(_targetPosition.y / pageSize.y);
+        return mapData.GetRoom(gridX, gridY);
     }
 }
